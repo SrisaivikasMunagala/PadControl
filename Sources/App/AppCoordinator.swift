@@ -223,7 +223,11 @@ final class AppCoordinator {
             case .buttons:
                 padState.sliderOverlay = nil
                 padState.strokeOverlay = nil
-                startButtonSession(session)
+                startButtonSession(session, buttons: currentGlobalLayout().buttons)
+            case .bottomButtons:
+                padState.sliderOverlay = nil
+                padState.strokeOverlay = nil
+                startButtonSession(session, buttons: currentGlobalLayout().bottomButtons)
             case .centre:
                 activeCentreSessions.insert(session.id)
             case .ignored:
@@ -395,11 +399,10 @@ final class AppCoordinator {
         }
     }
 
-    private func startButtonSession(_ session: TouchSession) {
-        let layout = currentGlobalLayout()
-        guard !layout.buttons.isEmpty else { return }
+    private func startButtonSession(_ session: TouchSession, buttons: [ButtonConfig]) {
+        guard !buttons.isEmpty else { return }
 
-        let engine = ButtonEngine(buttons: layout.buttons)
+        let engine = ButtonEngine(buttons: buttons)
         let segIndex = engine.segmentIndex(atX: session.startPoint.x)
         activeButtonSessions[session.id] = ActiveButtonSession(
             engine: engine,
@@ -407,7 +410,7 @@ final class AppCoordinator {
             alreadyFiredByPress: false
         )
         padState.buttonOverlay = ButtonOverlayState(
-            buttons: layout.buttons,
+            buttons: buttons,
             highlightedIndex: segIndex,
             activatedIndex: nil
         )

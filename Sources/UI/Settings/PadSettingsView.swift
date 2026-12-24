@@ -98,19 +98,29 @@ struct PadSettingsView: View {
                         }
                 }
 
-                // Bottom slider band
+                // Bottom band
                 RoundedRectangle(cornerRadius: 6)
-                    .fill(layout.bottomSlider == nil ? Color.secondary.opacity(0.08) : Color.accentColor.opacity(0.22))
+                    .fill((layout.bottomButtons.isEmpty && layout.bottomSlider == nil) ? Color.secondary.opacity(0.08) : Color.accentColor.opacity(0.22))
                     .frame(height: 24)
                     .overlay {
-                        Text(layout.bottomSlider?.action.displayName ?? "Bottom Slider (Off)")
+                        Text(bottomBandLabel)
                             .font(.caption2)
-                            .foregroundStyle(layout.bottomSlider == nil ? .secondary : .primary)
+                            .foregroundStyle((layout.bottomButtons.isEmpty && layout.bottomSlider == nil) ? .secondary : .primary)
                     }
             }
             .padding(8)
         }
         .frame(width: 280, height: 185)
+    }
+
+    private var bottomBandLabel: String {
+        if !layout.bottomButtons.isEmpty {
+            return "Bottom Buttons (\(layout.bottomButtons.count))"
+        }
+        if let bottom = layout.bottomSlider {
+            return bottom.action.displayName
+        }
+        return "Bottom (Off)"
     }
 
     @ViewBuilder

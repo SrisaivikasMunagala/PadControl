@@ -1,7 +1,13 @@
 import SwiftUI
 
 struct ButtonsSettingsView: View {
+    enum ButtonRow: String, CaseIterable {
+        case top = "Top Row"
+        case bottom = "Bottom Row"
+    }
+
     var store: Store
+    @State private var selectedRow: ButtonRow = .bottom
 
     private let curatedSymbols = [
         "playpause.fill", "backward.fill", "forward.fill", "speaker.slash.fill",
@@ -16,19 +22,34 @@ struct ButtonsSettingsView: View {
     }
 
     private var buttons: [ButtonConfig] {
-        store.layouts.indices.contains(globalIndex) ? store.layouts[globalIndex].buttons : []
+        guard store.layouts.indices.contains(globalIndex) else { return [] }
+        switch selectedRow {
+        case .top: return store.layouts[globalIndex].buttons
+        case .bottom: return store.layouts[globalIndex].bottomButtons
+        }
     }
 
     var body: some View {
         VStack(spacing: 0) {
-            HStack {
-                Stepper("Top Buttons: \(buttons.count)", value: Binding(
+            HStack(spacing: 16) {
+                Picker("Row", selection: $selectedRow) {
+                    ForEach(ButtonRow.allCases, id: \.self) { row in
+                        Text(row.rawValue).tag(row)
+                    }
+                }
+                .pickerStyle(.segmented)
+                .labelsHidden()
+                .frame(width: 200)
+
+                Stepper("Buttons: \(buttons.count)", value: Binding(
                     get: { buttons.count },
                     set: { setButtonCount($0) }
                 ), in: 0...8)
+
                 Spacer()
+
                 if buttons.isEmpty {
-                    Text("Top band disabled")
+                    Text("\(selectedRow.rawValue) disabled")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                 }
@@ -39,9 +60,9 @@ struct ButtonsSettingsView: View {
 
             if buttons.isEmpty {
                 ContentUnavailableView(
-                    "No Top Buttons",
+                    "No \(selectedRow.rawValue) Buttons",
                     systemImage: "rectangle.grid.3x1",
-                    description: Text("Increase the button count above to enable top-edge buttons.")
+                    description: Text("Increase the button count above to enable \(selectedRow.rawValue.lowercased()) buttons.")
                 )
             } else {
                 List {
@@ -122,7 +143,7 @@ struct ButtonsSettingsView: View {
 
     private func setButtonCount(_ newCount: Int) {
         guard store.layouts.indices.contains(globalIndex) else { return }
-        var current = store.layouts[globalIndex].buttons
+        var current = buttons
         if newCount > current.count {
             while current.count < newCount {
                 current.append(ButtonConfig(
@@ -134,16 +155,25 @@ struct ButtonsSettingsView: View {
         } else if newCount < current.count {
             current.removeLast(current.count - newCount)
         }
-        store.layouts[globalIndex].buttons = current
+        switch selectedRow {
+        case .top:
+            store.layouts[globalIndex].buttons = current
+        case .bottom:
+            store.layouts[globalIndex].bottomButtons = current
+        }
         store.saveLayouts()
     }
 
     private func updateButton(at index: Int, _ mutate: (inout ButtonConfig) -> Void) {
-        guard store.layouts.indices.contains(globalIndex),
-              store.layouts[globalIndex].buttons.indices.contains(index) else {
-            return
+        guard store.layouts.indices.contains(globalIndex) else { return }
+        switch selectedRow {
+        case .top:
+            guard store.layouts[globalIndex].buttons.indices.contains(index) else { return }
+            mutate(&store.layouts[globalIndex].buttons[index])
+        case .bottom:
+            guard store.layouts[globalIndex].bottomButtons.indices.contains(index) else { return }
+            mutate(&store.layouts[globalIndex].bottomButtons[index])
         }
-        mutate(&store.layouts[globalIndex].buttons[index])
         store.saveLayouts()
     }
 }

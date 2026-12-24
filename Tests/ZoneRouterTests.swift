@@ -49,6 +49,21 @@ final class ZoneRouterTests: XCTestCase {
         XCTAssertEqual(ZoneRouter.route(x: 0.50, y: 0.90, config: config), .buttons)
     }
 
+    func testBottomButtonsBand() {
+        let config = ZoneConfiguration(
+            buttonsEnabled: false,
+            bottomButtonsEnabled: true,
+            leftSliderEnabled: true,
+            rightSliderEnabled: true,
+            bottomSliderEnabled: false,
+            centreEnabled: true
+        )
+        XCTAssertEqual(ZoneRouter.route(x: 0.50, y: 0.08, config: config), .bottomButtons)
+        XCTAssertEqual(ZoneRouter.route(x: 0.05, y: 0.08, config: config), .slider(.left))
+        XCTAssertEqual(ZoneRouter.route(x: 0.95, y: 0.08, config: config), .slider(.right))
+        XCTAssertEqual(ZoneRouter.route(x: 0.50, y: 0.90, config: config), .centre)
+    }
+
     func testAllDisabledReturnsIgnored() {
         let config = ZoneConfiguration(
             buttonsEnabled: false,

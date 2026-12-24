@@ -103,8 +103,9 @@ final class Store {
             appBundleID: nil,
             leftSlider: SliderConfig(action: .brightness),
             rightSlider: SliderConfig(action: .volume),
-            bottomSlider: SliderConfig(action: .mediaScrub),
-            buttons: [
+            bottomSlider: nil,
+            buttons: [],
+            bottomButtons: [
                 ButtonConfig(action: .previousTrack, label: "Previous", systemImage: "backward.fill"),
                 ButtonConfig(action: .playPause, label: "Play/Pause", systemImage: "playpause.fill"),
                 ButtonConfig(action: .nextTrack, label: "Next", systemImage: "forward.fill")

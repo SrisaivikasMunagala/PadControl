@@ -45,8 +45,51 @@ struct Layout: Codable, Identifiable, Equatable, Sendable {
     var rightSlider: SliderConfig?
     var bottomSlider: SliderConfig?
     var buttons: [ButtonConfig]
+    var bottomButtons: [ButtonConfig] = []
     var gestures: [GestureBinding]
     var isTemplateCopy: Bool = false
+
+    enum CodingKeys: String, CodingKey {
+        case id, name, appBundleID, leftSlider, rightSlider, bottomSlider, buttons, bottomButtons, gestures, isTemplateCopy
+    }
+
+    init(
+        id: UUID = UUID(),
+        name: String,
+        appBundleID: String? = nil,
+        leftSlider: SliderConfig? = nil,
+        rightSlider: SliderConfig? = nil,
+        bottomSlider: SliderConfig? = nil,
+        buttons: [ButtonConfig] = [],
+        bottomButtons: [ButtonConfig] = [],
+        gestures: [GestureBinding] = [],
+        isTemplateCopy: Bool = false
+    ) {
+        self.id = id
+        self.name = name
+        self.appBundleID = appBundleID
+        self.leftSlider = leftSlider
+        self.rightSlider = rightSlider
+        self.bottomSlider = bottomSlider
+        self.buttons = buttons
+        self.bottomButtons = bottomButtons
+        self.gestures = gestures
+        self.isTemplateCopy = isTemplateCopy
+    }
+
+    init(from decoder: Decoder) throws {
+        let container = try decoder.container(keyedBy: CodingKeys.self)
+        id = try container.decodeIfPresent(UUID.self, forKey: .id) ?? UUID()
+        name = try container.decode(String.self, forKey: .name)
+        appBundleID = try container.decodeIfPresent(String.self, forKey: .appBundleID)
+        leftSlider = try container.decodeIfPresent(SliderConfig.self, forKey: .leftSlider)
+        rightSlider = try container.decodeIfPresent(SliderConfig.self, forKey: .rightSlider)
+        bottomSlider = try container.decodeIfPresent(SliderConfig.self, forKey: .bottomSlider)
+        buttons = try container.decodeIfPresent([ButtonConfig].self, forKey: .buttons) ?? []
+        bottomButtons = try container.decodeIfPresent([ButtonConfig].self, forKey: .bottomButtons) ?? []
+        gestures = try container.decodeIfPresent([GestureBinding].self, forKey: .gestures) ?? []
+        isTemplateCopy = try container.decodeIfPresent(Bool.self, forKey: .isTemplateCopy) ?? false
+    }
 }
 
 struct SliderConfig: Codable, Equatable, Sendable {

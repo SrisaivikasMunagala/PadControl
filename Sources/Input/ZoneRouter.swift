@@ -8,6 +8,7 @@ enum SliderSide: Equatable, Hashable, Sendable {
 
 enum PadZone: Equatable, Hashable, Sendable {
     case buttons
+    case bottomButtons
     case slider(SliderSide)
     case centre
     case ignored
@@ -15,6 +16,7 @@ enum PadZone: Equatable, Hashable, Sendable {
 
 struct ZoneConfiguration: Equatable, Sendable {
     var buttonsEnabled: Bool = true
+    var bottomButtonsEnabled: Bool = false
     var leftSliderEnabled: Bool = true
     var rightSliderEnabled: Bool = true
     var bottomSliderEnabled: Bool = false
@@ -22,12 +24,14 @@ struct ZoneConfiguration: Equatable, Sendable {
 
     init(
         buttonsEnabled: Bool = true,
+        bottomButtonsEnabled: Bool = false,
         leftSliderEnabled: Bool = true,
         rightSliderEnabled: Bool = true,
         bottomSliderEnabled: Bool = false,
         centreEnabled: Bool = true
     ) {
         self.buttonsEnabled = buttonsEnabled
+        self.bottomButtonsEnabled = bottomButtonsEnabled
         self.leftSliderEnabled = leftSliderEnabled
         self.rightSliderEnabled = rightSliderEnabled
         self.bottomSliderEnabled = bottomSliderEnabled
@@ -36,9 +40,10 @@ struct ZoneConfiguration: Equatable, Sendable {
 
     init(layout: Layout, centreEnabled: Bool = true) {
         self.buttonsEnabled = !layout.buttons.isEmpty
+        self.bottomButtonsEnabled = !layout.bottomButtons.isEmpty
         self.leftSliderEnabled = layout.leftSlider != nil
         self.rightSliderEnabled = layout.rightSlider != nil
-        self.bottomSliderEnabled = layout.bottomSlider != nil
+        self.bottomSliderEnabled = layout.bottomSlider != nil && layout.bottomButtons.isEmpty
         self.centreEnabled = centreEnabled
     }
 }
@@ -51,6 +56,7 @@ struct ZoneRouter: Sendable {
 
     static func route(x: Double, y: Double, config: ZoneConfiguration) -> PadZone {
         let anyEnabled = config.buttonsEnabled
+            || config.bottomButtonsEnabled
             || config.leftSliderEnabled
             || config.rightSliderEnabled
             || config.bottomSliderEnabled
@@ -87,6 +93,9 @@ struct ZoneRouter: Sendable {
         }
 
         if y <= bottomSliderHeight {
+            if config.bottomButtonsEnabled {
+                return .bottomButtons
+            }
             if config.bottomSliderEnabled {
                 return .slider(.bottom)
             }
