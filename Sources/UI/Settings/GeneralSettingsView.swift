@@ -2,13 +2,22 @@ import SwiftUI
 
 struct GeneralSettingsView: View {
     @Bindable var store: Store
+    var onActivationKeyChanged: (ActivationKey) -> Void = { _ in }
 
     var body: some View {
         Form {
             Section("Activation") {
                 LabeledContent("Activation Key") {
-                    Text("Right ⌘ (default)")
-                        .foregroundStyle(.secondary)
+                    ActivationKeyRecorderView(
+                        activationKey: Binding(
+                            get: { store.settings.activationKey },
+                            set: {
+                                store.settings.activationKey = $0
+                                store.saveSettings()
+                            }
+                        ),
+                        onChanged: onActivationKeyChanged
+                    )
                 }
                 Toggle("Launch at login", isOn: Binding(
                     get: { store.settings.launchAtLogin },

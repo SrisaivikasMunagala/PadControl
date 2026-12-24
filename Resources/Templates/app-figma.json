@@ -1,0 +1,53 @@
+{
+  "id": "a4b33c59-23bc-4785-8bf7-efae2a5c9f09",
+  "name": "Figma",
+  "appBundleID": "com.figma.Desktop",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "88dc7e8a-83ea-4113-b20c-4e2749824138",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 9,
+            "modifiers": 0,
+            "displayString": "V"
+          }
+        }
+      },
+      "label": "Move",
+      "systemImage": "cursorarrow"
+    },
+    {
+      "id": "b62e68e0-2dc6-40b4-8e5c-2ac1a446aff8",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 3,
+            "modifiers": 0,
+            "displayString": "F"
+          }
+        }
+      },
+      "label": "Frame",
+      "systemImage": "viewfinder"
+    },
+    {
+      "id": "24989f15-e59f-4fba-b0bd-db16b7a6282e",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

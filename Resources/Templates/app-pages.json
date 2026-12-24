@@ -1,0 +1,61 @@
+{
+  "id": "66fd48fc-02e0-4873-a832-feaeb590a0af",
+  "name": "Pages",
+  "appBundleID": "com.apple.iWork.Pages",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "c2f145e5-47f3-4c2e-9e8c-0aa7ce77ccee",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "c8541f6a-b91a-409b-b38c-2e7511a30a62",
+      "action": {
+        "redo": {}
+      },
+      "label": "Redo",
+      "systemImage": "arrow.uturn.forward"
+    },
+    {
+      "id": "3f10c132-d8c4-40d0-aab5-e9aa93f2b1d0",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 11,
+            "modifiers": 1048576,
+            "displayString": "\u2318B"
+          }
+        }
+      },
+      "label": "Bold",
+      "systemImage": "bold"
+    },
+    {
+      "id": "91cf9db2-a0c9-4fc3-a2f0-14a1abb41745",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 34,
+            "modifiers": 1048576,
+            "displayString": "\u2318I"
+          }
+        }
+      },
+      "label": "Italic",
+      "systemImage": "italic"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

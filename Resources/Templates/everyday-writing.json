@@ -1,0 +1,49 @@
+{
+  "id": "79f93c93-843a-4fe3-ac21-15b889e57fe8",
+  "name": "Writing",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "undoRedo"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "761634d2-2a72-4468-a76c-a0da73c36e7e",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "c8b79faa-37ec-4787-a809-6035981bcbea",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    },
+    {
+      "id": "cba53fcc-cf96-48cf-8257-b224292e9839",
+      "action": {
+        "cut": {}
+      },
+      "label": "Cut",
+      "systemImage": "scissors"
+    },
+    {
+      "id": "134d359f-5aa1-4e88-8c8f-f138a039ac98",
+      "action": {
+        "selectAll": {}
+      },
+      "label": "Select All",
+      "systemImage": "selection.pin.in.out"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

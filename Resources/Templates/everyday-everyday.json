@@ -1,0 +1,66 @@
+{
+  "id": "afa68899-dc9a-41ca-8fa4-3f0a1dcf14ae",
+  "name": "Everyday",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "da00f46a-c803-4945-855a-e7a012278975",
+      "action": {
+        "missionControl": {}
+      },
+      "label": "Mission Control",
+      "systemImage": "rectangle.3.group"
+    },
+    {
+      "id": "ec3f21d6-fcb5-4296-ab99-55d326434681",
+      "action": {
+        "spotlight": {}
+      },
+      "label": "Spotlight",
+      "systemImage": "magnifyingglass"
+    },
+    {
+      "id": "d1ce1201-4cb6-4abf-9bd3-a7b6b62155a4",
+      "action": {
+        "screenshotInteractive": {}
+      },
+      "label": "Screenshot",
+      "systemImage": "camera.viewfinder"
+    }
+  ],
+  "bottomButtons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "gestures": [],
+  "isTemplateCopy": true
+}

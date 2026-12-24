@@ -1,0 +1,33 @@
+{
+  "id": "be8615db-804f-4278-a3f9-726bfc847dd1",
+  "name": "Screenshots",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "18c8ba0b-6f1b-4772-b568-7d866d8f06fe",
+      "action": {
+        "screenshotInteractive": {}
+      },
+      "label": "Selection",
+      "systemImage": "camera.viewfinder"
+    },
+    {
+      "id": "2d840161-be59-4f0c-a015-1413edc45c11",
+      "action": {
+        "screenshotFull": {}
+      },
+      "label": "Full Screen",
+      "systemImage": "macwindow"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

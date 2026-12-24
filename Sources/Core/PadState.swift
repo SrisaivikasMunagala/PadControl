@@ -29,8 +29,11 @@ struct StrokeOverlayState: Equatable, Sendable {
 final class PadState {
     var mode: PadMode = .off
     var currentLayoutName: String = "Default"
+    var activeLayout: Layout = Store.defaultGlobalLayout()
+    var overlayMode: OverlayMode = .minimal
     var hasAccessibilityPermission: Bool = false
     var sliderOverlay: SliderOverlayState? = nil
     var buttonOverlay: ButtonOverlayState? = nil
     var strokeOverlay: StrokeOverlayState? = nil
+    var liveFingerPoint: TouchPoint? = nil
 }

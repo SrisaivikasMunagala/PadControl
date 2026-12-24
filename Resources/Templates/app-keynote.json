@@ -1,0 +1,59 @@
+{
+  "id": "d1467404-82d8-45fb-b46a-60d57ff15f29",
+  "name": "Keynote",
+  "appBundleID": "com.apple.iWork.Keynote",
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "c1d885e4-9904-41fb-abd3-aecd2da3d78d",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 123,
+            "modifiers": 0,
+            "displayString": "\u2190"
+          }
+        }
+      },
+      "label": "Prev Slide",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "e895a7b0-c7b8-4d55-bfec-7e2eecffd6aa",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 124,
+            "modifiers": 0,
+            "displayString": "\u2192"
+          }
+        }
+      },
+      "label": "Next Slide",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "c9fc4d79-dda8-4797-a5ba-fa155f900109",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 35,
+            "modifiers": 1572864,
+            "displayString": "\u2325\u2318P"
+          }
+        }
+      },
+      "label": "Play",
+      "systemImage": "play.fill"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

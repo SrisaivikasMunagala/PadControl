@@ -77,6 +77,10 @@ final class AppCoordinator {
         Log.app.info("AppCoordinator shut down cleanly.")
     }
 
+    func updateActivationKey(_ key: ActivationKey) {
+        activationMonitor?.updateActivationKey(key)
+    }
+
     func beginGestureTraining(
         onLivePoints: @escaping ([TouchPoint]) -> Void,
         onStrokeCompleted: @escaping ([StrokePoint]) -> Void
@@ -194,9 +198,12 @@ final class AppCoordinator {
         let layout = activeLayout
         let zoneConfig = ZoneConfiguration(layout: layout, centreEnabled: true)
         padState.currentLayoutName = layout.name
+        padState.activeLayout = layout
+        padState.overlayMode = store.settings.overlayMode
         padState.sliderOverlay = nil
         padState.buttonOverlay = nil
         padState.strokeOverlay = nil
+        padState.liveFingerPoint = nil
         pendingClickPassThrough = false
         padState.mode = .active
 
@@ -223,6 +230,7 @@ final class AppCoordinator {
         padState.sliderOverlay = nil
         padState.buttonOverlay = nil
         padState.strokeOverlay = nil
+        padState.liveFingerPoint = nil
         pendingClickPassThrough = false
         activeSliders.removeAll()
         activeButtonSessions.removeAll()
@@ -251,6 +259,7 @@ final class AppCoordinator {
 
         switch event {
         case .started(let session):
+            padState.liveFingerPoint = session.currentPoint
             switch session.zone {
             case .slider(let side):
                 padState.buttonOverlay = nil
@@ -271,6 +280,7 @@ final class AppCoordinator {
             }
 
         case .moved(let session):
+            padState.liveFingerPoint = session.currentPoint
             if activeSliders[session.id] != nil {
                 updateSliderSession(session)
             } else if activeButtonSessions[session.id] != nil {
@@ -280,6 +290,7 @@ final class AppCoordinator {
             }
 
         case .ended(let session):
+            padState.liveFingerPoint = nil
             if let endedSlider = activeSliders.removeValue(forKey: session.id) {
                 endSliderSession(endedSlider)
                 if activeSliders.isEmpty {
@@ -292,6 +303,7 @@ final class AppCoordinator {
             }
 
         case .cancelled(let session):
+            padState.liveFingerPoint = nil
             if let cancelledSlider = activeSliders.removeValue(forKey: session.id) {
                 endSliderSession(cancelledSlider)
                 if activeSliders.isEmpty {
@@ -618,6 +630,7 @@ final class AppCoordinator {
 
     private func handleActiveLayoutChanged(_ newLayout: Layout) {
         padState.currentLayoutName = newLayout.name
+        padState.activeLayout = newLayout
         if padState.mode == .active {
             let zoneConfig = ZoneConfiguration(layout: newLayout, centreEnabled: true)
             let tracker = self.touchSessionTracker

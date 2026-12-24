@@ -1,0 +1,53 @@
+{
+  "id": "5b27bca8-9c4a-4430-b19a-90b020dbf27b",
+  "name": "Logic Pro",
+  "appBundleID": "com.apple.logic10",
+  "leftSlider": {
+    "action": "mediaScrub"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "243dfef6-2ba0-440b-8e3a-ee44af4f6ae2",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 49,
+            "modifiers": 0,
+            "displayString": "Space"
+          }
+        }
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "bcef18cc-3f5b-4dd4-9f0a-b76190a6deb4",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 15,
+            "modifiers": 0,
+            "displayString": "R"
+          }
+        }
+      },
+      "label": "Record",
+      "systemImage": "record.circle"
+    },
+    {
+      "id": "104c102b-d9ab-4e32-b249-9ffca45b5848",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

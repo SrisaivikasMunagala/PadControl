@@ -1,0 +1,59 @@
+{
+  "id": "ae4a4ff3-f987-46f5-8bb0-d2e96b923190",
+  "name": "VS Code",
+  "appBundleID": "com.microsoft.VSCode",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "ec4b0fca-cfff-4e2d-96d0-a6ce596d843f",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 35,
+            "modifiers": 1048576,
+            "displayString": "\u2318P"
+          }
+        }
+      },
+      "label": "Quick Open",
+      "systemImage": "magnifyingglass"
+    },
+    {
+      "id": "eec71f4f-a48d-4e1d-809c-a88de38f429c",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 35,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7P"
+          }
+        }
+      },
+      "label": "Palette",
+      "systemImage": "command"
+    },
+    {
+      "id": "4116a1d2-12e5-45a1-a8cb-dbdf00647cef",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 50,
+            "modifiers": 262144,
+            "displayString": "\u2303`"
+          }
+        }
+      },
+      "label": "Terminal",
+      "systemImage": "terminal"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

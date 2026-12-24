@@ -1,0 +1,73 @@
+{
+  "id": "411eedca-1c76-486b-9031-72c34bc0ee8a",
+  "name": "Xcode",
+  "appBundleID": "com.apple.dt.Xcode",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "bbe3a55e-7808-4f3e-bbf4-a3c2713c8afb",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 11,
+            "modifiers": 1048576,
+            "displayString": "\u2318B"
+          }
+        }
+      },
+      "label": "Build",
+      "systemImage": "hammer.fill"
+    },
+    {
+      "id": "da8800b4-8444-4298-a3b9-925ab5a031f9",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 15,
+            "modifiers": 1048576,
+            "displayString": "\u2318R"
+          }
+        }
+      },
+      "label": "Run",
+      "systemImage": "play.fill"
+    },
+    {
+      "id": "5433ae24-cca0-4fd9-ab49-3fc1a1fca020",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 53,
+            "modifiers": 1048576,
+            "displayString": "\u2318."
+          }
+        }
+      },
+      "label": "Stop",
+      "systemImage": "stop.fill"
+    },
+    {
+      "id": "4a95589a-a2c1-4072-a448-96d1ed6a64d0",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 38,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7O"
+          }
+        }
+      },
+      "label": "Open Quickly",
+      "systemImage": "magnifyingglass"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

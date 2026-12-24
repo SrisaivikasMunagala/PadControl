@@ -1,0 +1,47 @@
+{
+  "id": "73a1ffd4-ab34-4527-8196-11a4133acb66",
+  "name": "Notion",
+  "appBundleID": "notion.id",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "3cf14ac5-43ea-4dae-9158-5bc5375ecb57",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 35,
+            "modifiers": 1048576,
+            "displayString": "\u2318P"
+          }
+        }
+      },
+      "label": "Search",
+      "systemImage": "magnifyingglass"
+    },
+    {
+      "id": "37b17212-7a44-485b-9caf-84ae06f993bc",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "23656d21-c675-4144-87ea-cb822a46aa44",
+      "action": {
+        "redo": {}
+      },
+      "label": "Redo",
+      "systemImage": "arrow.uturn.forward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

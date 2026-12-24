@@ -1,0 +1,53 @@
+{
+  "id": "13a4ca6e-cd96-4e75-8ab3-5c958e1e80dd",
+  "name": "Photoshop",
+  "appBundleID": "com.adobe.Photoshop",
+  "leftSlider": {
+    "action": "undoRedo"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "452213be-19ff-425c-96d6-7a97d58606a4",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 11,
+            "modifiers": 0,
+            "displayString": "B"
+          }
+        }
+      },
+      "label": "Brush",
+      "systemImage": "paintbrush"
+    },
+    {
+      "id": "21c1cae4-34ef-45ba-910f-83491777969f",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 14,
+            "modifiers": 0,
+            "displayString": "E"
+          }
+        }
+      },
+      "label": "Eraser",
+      "systemImage": "eraser"
+    },
+    {
+      "id": "3225803a-c0bc-496c-ae47-621e973c89a4",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

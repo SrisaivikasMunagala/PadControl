@@ -1,0 +1,33 @@
+{
+  "id": "72eebfd2-11e9-43a6-9431-f8c4319a1428",
+  "name": "Reading",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "b2631e1e-25cd-4b38-97ec-df3296d76700",
+      "action": {
+        "browserBack": {}
+      },
+      "label": "Back",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "42a5791f-eb4c-492c-a5be-47bf863ff167",
+      "action": {
+        "toggleFullScreen": {}
+      },
+      "label": "Full Screen",
+      "systemImage": "arrow.up.left.and.arrow.down.right"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

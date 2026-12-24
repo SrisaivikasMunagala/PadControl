@@ -1,0 +1,41 @@
+{
+  "id": "7e5e5eb4-2e2a-4865-a8e4-8e032d475775",
+  "name": "Video",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "mediaScrub"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [],
+  "bottomButtons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "gestures": [],
+  "isTemplateCopy": true
+}

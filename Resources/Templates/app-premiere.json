@@ -1,0 +1,53 @@
+{
+  "id": "9b7ff164-1be4-45cb-a78f-2a23ab95134d",
+  "name": "Premiere Pro",
+  "appBundleID": "com.adobe.PremierePro",
+  "leftSlider": {
+    "action": "mediaScrub"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "76c13b06-eb73-4f76-8497-c863bdb6c1ca",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 49,
+            "modifiers": 0,
+            "displayString": "Space"
+          }
+        }
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "53783035-bbec-48be-90f7-1b7925521edc",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 8,
+            "modifiers": 0,
+            "displayString": "C"
+          }
+        }
+      },
+      "label": "Razor",
+      "systemImage": "scissors"
+    },
+    {
+      "id": "71b12752-1514-42af-8375-5f36208246d3",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

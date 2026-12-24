@@ -1,0 +1,55 @@
+{
+  "id": "1a4e2a5e-fb06-45c5-8f86-4a1ee1a027ef",
+  "name": "Terminal",
+  "appBundleID": "com.apple.Terminal",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "8fbbb703-57f2-47ea-88cd-fc37774ffb69",
+      "action": {
+        "newTab": {}
+      },
+      "label": "New Tab",
+      "systemImage": "plus.square"
+    },
+    {
+      "id": "d508c77c-1e41-4e96-b368-6f6e5ed0c3ff",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 40,
+            "modifiers": 1048576,
+            "displayString": "\u2318K"
+          }
+        }
+      },
+      "label": "Clear",
+      "systemImage": "trash"
+    },
+    {
+      "id": "9416fb60-8379-48f5-8f69-78a1a15cc9c8",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "6cd2a462-e0dd-4b6a-a801-5bd767d0634f",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

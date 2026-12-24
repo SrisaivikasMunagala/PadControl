@@ -1,0 +1,57 @@
+{
+  "id": "54fae29e-f06a-4fee-87d7-221336330763",
+  "name": "Safari",
+  "appBundleID": "com.apple.Safari",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "f78721a2-0c6b-4a3c-8aa9-11f201204c5c",
+      "action": {
+        "browserBack": {}
+      },
+      "label": "Back",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "30a597c1-e46a-456d-bd79-ae23f54819d3",
+      "action": {
+        "browserForward": {}
+      },
+      "label": "Forward",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "9df8c1ac-ea7e-4523-8ede-a0f6228db03e",
+      "action": {
+        "newTab": {}
+      },
+      "label": "New Tab",
+      "systemImage": "plus.square"
+    },
+    {
+      "id": "8afe46ef-5d56-41f4-9116-a248e6e00d0a",
+      "action": {
+        "closeTab": {}
+      },
+      "label": "Close Tab",
+      "systemImage": "xmark.square"
+    },
+    {
+      "id": "5d64b060-5d0c-46f6-b14d-12a3c8697d90",
+      "action": {
+        "reload": {}
+      },
+      "label": "Reload",
+      "systemImage": "arrow.clockwise"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

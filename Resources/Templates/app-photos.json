@@ -1,0 +1,59 @@
+{
+  "id": "008ccb2b-c14a-40b6-8158-ca2d3f01de33",
+  "name": "Photos",
+  "appBundleID": "com.apple.Photos",
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "0c2db170-8a60-40c8-b049-a9f23153dee5",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 123,
+            "modifiers": 0,
+            "displayString": "\u2190"
+          }
+        }
+      },
+      "label": "Prev",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "6361a8c0-a8ce-4985-8026-772f5422ffc3",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 124,
+            "modifiers": 0,
+            "displayString": "\u2192"
+          }
+        }
+      },
+      "label": "Next",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "63715e2c-4629-4229-8366-7042330c6a5d",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 36,
+            "modifiers": 0,
+            "displayString": "\u21a9"
+          }
+        }
+      },
+      "label": "Edit",
+      "systemImage": "slider.horizontal.3"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -1,0 +1,57 @@
+{
+  "id": "b3965215-b7d6-4d69-a8a9-ef1cb9c6e0a3",
+  "name": "Chrome",
+  "appBundleID": "com.google.Chrome",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "c3817990-7635-41bf-9697-6e4a38efdfd5",
+      "action": {
+        "browserBack": {}
+      },
+      "label": "Back",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "07392804-c7ce-4000-8748-f6dced233186",
+      "action": {
+        "browserForward": {}
+      },
+      "label": "Forward",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "da28ce27-5e9f-45f1-b14a-83236c9e6f1c",
+      "action": {
+        "newTab": {}
+      },
+      "label": "New Tab",
+      "systemImage": "plus.square"
+    },
+    {
+      "id": "0fabd4f4-edda-4f0f-9204-6c0d8cabdc88",
+      "action": {
+        "closeTab": {}
+      },
+      "label": "Close Tab",
+      "systemImage": "xmark.square"
+    },
+    {
+      "id": "71de67da-0c21-4d95-bac2-a5e5d0cab875",
+      "action": {
+        "reload": {}
+      },
+      "label": "Reload",
+      "systemImage": "arrow.clockwise"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

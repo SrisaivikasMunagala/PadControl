@@ -1,0 +1,59 @@
+{
+  "id": "e50325cd-c7d9-4fba-8f20-eec02cc010b0",
+  "name": "Cursor",
+  "appBundleID": "com.todesktop.230313mzl4w4u92",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "e42dafa0-5dd7-4f82-893a-5fff5faa04d1",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 35,
+            "modifiers": 1048576,
+            "displayString": "\u2318P"
+          }
+        }
+      },
+      "label": "Quick Open",
+      "systemImage": "magnifyingglass"
+    },
+    {
+      "id": "8b4a70a8-a22c-4e26-83fe-4f45502a4781",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 37,
+            "modifiers": 1048576,
+            "displayString": "\u2318L"
+          }
+        }
+      },
+      "label": "Chat",
+      "systemImage": "bubble.left"
+    },
+    {
+      "id": "548e20b1-bb0d-499f-88da-0a82719824a8",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 40,
+            "modifiers": 1048576,
+            "displayString": "\u2318K"
+          }
+        }
+      },
+      "label": "Inline Edit",
+      "systemImage": "sparkles"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

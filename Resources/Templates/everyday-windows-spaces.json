@@ -1,0 +1,49 @@
+{
+  "id": "949e821e-8aa2-4b43-8ed8-78d562d44c84",
+  "name": "Windows and Spaces",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "switchApps"
+  },
+  "rightSlider": {
+    "action": "switchDesktops"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "8e5461b0-4e7c-484d-ab5c-09cecd7d6ccc",
+      "action": {
+        "missionControl": {}
+      },
+      "label": "Mission Control",
+      "systemImage": "rectangle.3.group"
+    },
+    {
+      "id": "513d2f8f-93d0-4ca7-848f-e4a6fad91422",
+      "action": {
+        "appWindows": {}
+      },
+      "label": "App Windows",
+      "systemImage": "macwindow.on.rectangle"
+    },
+    {
+      "id": "fdb19a5e-1b82-4f7c-98e3-611882e34a39",
+      "action": {
+        "showDesktop": {}
+      },
+      "label": "Desktop",
+      "systemImage": "menubar.dock.rectangle"
+    },
+    {
+      "id": "e81c9691-2e29-4eb3-9729-6089edf303e7",
+      "action": {
+        "toggleFullScreen": {}
+      },
+      "label": "Full Screen",
+      "systemImage": "arrow.up.left.and.arrow.down.right"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

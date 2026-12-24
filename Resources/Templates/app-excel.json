@@ -1,0 +1,41 @@
+{
+  "id": "c02353e0-4ac1-4112-ac5a-5b77961c8da7",
+  "name": "Excel",
+  "appBundleID": "com.microsoft.Excel",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "9f061275-86fb-46d6-a13e-8845375fe844",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "058a6163-5f9d-4633-b87b-ac313e0a5212",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "d483606c-6778-4883-b7fe-84e6e3415f81",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

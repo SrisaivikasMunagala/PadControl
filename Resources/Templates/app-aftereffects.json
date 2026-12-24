@@ -1,0 +1,47 @@
+{
+  "id": "0edba5a6-c14b-4e74-ba22-9c76d4554ff6",
+  "name": "After Effects",
+  "appBundleID": "com.adobe.AfterEffects",
+  "leftSlider": {
+    "action": "mediaScrub"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "1fe04b49-7cae-446b-9c33-b329a885f884",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 49,
+            "modifiers": 0,
+            "displayString": "Space"
+          }
+        }
+      },
+      "label": "Preview",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "f2c7328e-ad28-4cab-b382-cb479c296998",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "d646862f-7c3c-40cf-be1c-b52a4d3d0c70",
+      "action": {
+        "redo": {}
+      },
+      "label": "Redo",
+      "systemImage": "arrow.uturn.forward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -6,6 +6,7 @@ struct LayoutsSettingsView: View {
     @Bindable var store: Store
     var onEditLayout: () -> Void = {}
     @State private var errorMessage: String?
+    @State private var templates: [Layout] = Templates.loadAll()
 
     private var selectedLayout: Layout? {
         store.layouts.first { $0.id == store.selectedLayoutID } ?? store.layouts.first
@@ -30,6 +31,26 @@ struct LayoutsSettingsView: View {
 
                 Button("Duplicate") {
                     duplicateSelected()
+                }
+                .disabled(selectedLayout == nil)
+
+                Menu("Apply Template…") {
+                    let everyday = templates.filter { $0.appBundleID == nil }
+                    let apps = templates.filter { $0.appBundleID != nil }
+                    Section("Everyday") {
+                        ForEach(everyday) { tpl in
+                            Button(tpl.name) {
+                                applyTemplate(tpl)
+                            }
+                        }
+                    }
+                    Section("Apps") {
+                        ForEach(apps) { tpl in
+                            Button(tpl.name) {
+                                applyTemplate(tpl)
+                            }
+                        }
+                    }
                 }
                 .disabled(selectedLayout == nil)
 
@@ -162,6 +183,25 @@ struct LayoutsSettingsView: View {
         )
         store.layouts.append(newLayout)
         store.selectedLayoutID = newLayout.id
+        store.saveLayouts()
+    }
+
+    private func applyTemplate(_ template: Layout) {
+        guard let selectedLayout,
+              let idx = store.layouts.firstIndex(where: { $0.id == selectedLayout.id }) else {
+            return
+        }
+        store.layouts[idx].leftSlider = template.leftSlider
+        store.layouts[idx].rightSlider = template.rightSlider
+        store.layouts[idx].bottomSlider = template.bottomSlider
+        store.layouts[idx].buttons = template.buttons.map {
+            ButtonConfig(action: $0.action, label: $0.label, systemImage: $0.systemImage, widthFraction: $0.widthFraction)
+        }
+        store.layouts[idx].bottomButtons = template.bottomButtons.map {
+            ButtonConfig(action: $0.action, label: $0.label, systemImage: $0.systemImage, widthFraction: $0.widthFraction)
+        }
+        store.layouts[idx].gestures = template.gestures
+        store.layouts[idx].isTemplateCopy = true
         store.saveLayouts()
     }
 

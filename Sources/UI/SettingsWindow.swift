@@ -13,7 +13,9 @@ struct SettingsRootView: View {
 
     var body: some View {
         TabView(selection: $selectedTab) {
-            GeneralSettingsView(store: store)
+            GeneralSettingsView(store: store) { newKey in
+                coordinator.updateActivationKey(newKey)
+            }
                 .tabItem {
                     Label("General", systemImage: "gearshape")
                 }

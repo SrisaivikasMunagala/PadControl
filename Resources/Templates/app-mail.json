@@ -1,0 +1,59 @@
+{
+  "id": "2e2adb08-2c00-4e89-82ae-20969df2759d",
+  "name": "Mail",
+  "appBundleID": "com.apple.mail",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "f784bea6-5298-4924-962d-30289e9f688d",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1048576,
+            "displayString": "\u2318N"
+          }
+        }
+      },
+      "label": "Compose",
+      "systemImage": "square.and.pencil"
+    },
+    {
+      "id": "844bc72c-7276-4ce2-82ae-a4774b7fb942",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 15,
+            "modifiers": 1048576,
+            "displayString": "\u2318R"
+          }
+        }
+      },
+      "label": "Reply",
+      "systemImage": "arrowshape.turn.up.left"
+    },
+    {
+      "id": "a97fd179-8db9-4045-bc78-f6143d744532",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 51,
+            "modifiers": 0,
+            "displayString": "\u232b"
+          }
+        }
+      },
+      "label": "Delete",
+      "systemImage": "trash"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

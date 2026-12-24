@@ -1,0 +1,47 @@
+{
+  "id": "9fbfae85-b46a-4c91-9658-508f753e2d4a",
+  "name": "Messages",
+  "appBundleID": "com.apple.MobileSMS",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "ac413cc6-698e-4dde-a751-7020bd4dce9b",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1048576,
+            "displayString": "\u2318N"
+          }
+        }
+      },
+      "label": "New Message",
+      "systemImage": "square.and.pencil"
+    },
+    {
+      "id": "67ea1062-3cad-46cd-a113-f6d1984bba03",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "157bee85-79e7-4c65-b376-e5cb366eedec",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -1,0 +1,72 @@
+{
+  "id": "4dc6a35a-7f16-474f-bfbc-620338a0483c",
+  "name": "Claude",
+  "appBundleID": "com.anthropic.claudefordesktop",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "58a09bcf-229a-4441-ba68-3440a0a6e570",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1048576,
+            "displayString": "\u2318N"
+          }
+        }
+      },
+      "label": "New Chat",
+      "systemImage": "plus.bubble"
+    },
+    {
+      "id": "a8691f60-96b6-472c-8857-21b5243586c7",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "75fcb771-75b5-4a99-a1c1-f24bc5bfb0ae",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "gestures": [],
+  "isTemplateCopy": true
+}

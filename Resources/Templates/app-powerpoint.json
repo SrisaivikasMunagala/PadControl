@@ -1,0 +1,59 @@
+{
+  "id": "d5d21988-f180-4003-a3ba-06bd440b7093",
+  "name": "PowerPoint",
+  "appBundleID": "com.microsoft.Powerpoint",
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "3932ee3d-e9cb-4081-a88d-e7b312ee466a",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 123,
+            "modifiers": 0,
+            "displayString": "\u2190"
+          }
+        }
+      },
+      "label": "Prev",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "671be51c-5047-4e4f-a652-2eb657b7701d",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 124,
+            "modifiers": 0,
+            "displayString": "\u2192"
+          }
+        }
+      },
+      "label": "Next",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "27fdf79e-d418-48da-a1ca-076f515d8b0f",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 36,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7\u21a9"
+          }
+        }
+      },
+      "label": "Present",
+      "systemImage": "play.fill"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -34,6 +34,9 @@ targets:
       - path: Sources/UI
       - path: Sources/Services
       - path: Resources/Assets.xcassets
+      - path: Resources/Templates
+        type: folder
+        buildPhase: resources
     entitlements:
       path: Resources/PadControl.entitlements
     info:

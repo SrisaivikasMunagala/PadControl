@@ -1,0 +1,43 @@
+{
+  "id": "b81c71ac-627a-44be-9fe4-98d838010891",
+  "name": "Media",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "volume"
+  },
+  "rightSlider": {
+    "action": "brightness"
+  },
+  "bottomSlider": {
+    "action": "mediaScrub"
+  },
+  "buttons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

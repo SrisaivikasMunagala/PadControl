@@ -1,0 +1,41 @@
+{
+  "id": "5cac04a2-07ab-4a62-a4a3-ae5dc9881718",
+  "name": "Spotify",
+  "appBundleID": "com.spotify.client",
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [],
+  "bottomButtons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -1,0 +1,53 @@
+{
+  "id": "f6cf856b-d92a-4cdb-91ec-90e8e630068b",
+  "name": "Final Cut Pro",
+  "appBundleID": "com.apple.FinalCut",
+  "leftSlider": {
+    "action": "mediaScrub"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "f2ca3998-308c-4203-a64d-69bb4aa89cbd",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 49,
+            "modifiers": 0,
+            "displayString": "Space"
+          }
+        }
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "4ac27628-2ac6-4675-b541-cfaea3f54d38",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 11,
+            "modifiers": 1048576,
+            "displayString": "\u2318B"
+          }
+        }
+      },
+      "label": "Blade",
+      "systemImage": "scissors"
+    },
+    {
+      "id": "07e0059e-4332-4a85-a862-01b9ab7ef5ca",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -34,7 +34,8 @@ final class OverlayPanel {
     func show(mode: OverlayMode, position: OverlayPosition, pointerLocation: CGPoint) {
         guard mode != .off else { return }
 
-        let size = NSSize(width: 220, height: 96)
+        let size = (mode == .fullPad) ? NSSize(width: 340, height: 240) : NSSize(width: 220, height: 96)
+        panel.contentView?.frame = NSRect(origin: .zero, size: size)
         let origin = calculateOrigin(size: size, position: position, pointerLocation: pointerLocation)
         panel.setFrame(NSRect(origin: origin, size: size), display: true)
 

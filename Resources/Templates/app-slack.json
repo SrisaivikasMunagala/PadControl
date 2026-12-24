@@ -1,0 +1,47 @@
+{
+  "id": "0e20df27-30ca-443b-9a4f-c7292a1273f6",
+  "name": "Slack",
+  "appBundleID": "com.tinyspeck.slackmacgap",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "228523db-1e1d-403c-8663-444a6646bcf2",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 40,
+            "modifiers": 1048576,
+            "displayString": "\u2318K"
+          }
+        }
+      },
+      "label": "Jump",
+      "systemImage": "magnifyingglass"
+    },
+    {
+      "id": "442a8742-2550-473a-a03c-8d3da696a030",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "880200d4-929d-425f-8a7f-9fdf27ff1373",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

@@ -1,0 +1,16 @@
+{
+  "id": "5fc1a09f-0f94-48d8-9ac7-7948881ed7b6",
+  "name": "Minimal",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

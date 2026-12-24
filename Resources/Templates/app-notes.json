@@ -1,0 +1,47 @@
+{
+  "id": "a7727ac0-5408-4afe-842f-aa1fb521b408",
+  "name": "Notes",
+  "appBundleID": "com.apple.Notes",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "fc062cec-35d6-436e-b5f9-00b57b4c44c0",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1048576,
+            "displayString": "\u2318N"
+          }
+        }
+      },
+      "label": "New Note",
+      "systemImage": "square.and.pencil"
+    },
+    {
+      "id": "2c927084-d21e-4957-abdc-772889e4e1e2",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "174130d1-fa80-4e7b-ac52-30defbe2db7c",
+      "action": {
+        "redo": {}
+      },
+      "label": "Redo",
+      "systemImage": "arrow.uturn.forward"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

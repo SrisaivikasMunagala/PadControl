@@ -1,0 +1,57 @@
+{
+  "id": "858093f7-0913-41c4-bbf5-5e6d1891fb70",
+  "name": "Browsing",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "switchTabs"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "d90c5c5b-7951-4f7d-b723-0750edc9826a",
+      "action": {
+        "browserBack": {}
+      },
+      "label": "Back",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "0d6cd980-ba5c-4d96-ad4f-e09d9e500005",
+      "action": {
+        "browserForward": {}
+      },
+      "label": "Forward",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "19bdb253-12cd-4bac-a9cd-73d7293109f4",
+      "action": {
+        "newTab": {}
+      },
+      "label": "New Tab",
+      "systemImage": "plus.square"
+    },
+    {
+      "id": "eb7e6788-e49e-453b-b2d6-355f3cbfaa28",
+      "action": {
+        "closeTab": {}
+      },
+      "label": "Close Tab",
+      "systemImage": "xmark.square"
+    },
+    {
+      "id": "a4d3af35-716e-4ab2-b069-5bf2ba1efb3c",
+      "action": {
+        "reload": {}
+      },
+      "label": "Reload",
+      "systemImage": "arrow.clockwise"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

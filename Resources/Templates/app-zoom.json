@@ -1,0 +1,59 @@
+{
+  "id": "a92e234c-90bd-4d5d-94e9-36c285e065d5",
+  "name": "Zoom",
+  "appBundleID": "us.zoom.xos",
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "0236f0a5-c139-49cd-bcd0-79f9fb96d9d1",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 0,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7A"
+          }
+        }
+      },
+      "label": "Mute Audio",
+      "systemImage": "mic.slash"
+    },
+    {
+      "id": "734d3288-d973-467a-87f3-70633d9d8acc",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 9,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7V"
+          }
+        }
+      },
+      "label": "Video",
+      "systemImage": "video"
+    },
+    {
+      "id": "bf859337-09f8-404a-a7bc-2088c175907d",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 1,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7S"
+          }
+        }
+      },
+      "label": "Share",
+      "systemImage": "rectangle.inset.filled.on.rectangle"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

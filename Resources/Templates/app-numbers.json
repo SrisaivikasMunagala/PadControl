@@ -1,0 +1,49 @@
+{
+  "id": "c0b86b86-6e2c-4bb0-b203-550b8abc2341",
+  "name": "Numbers",
+  "appBundleID": "com.apple.iWork.Numbers",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "58038d5f-5a9e-43f9-a89b-6ba3831fc35b",
+      "action": {
+        "undo": {}
+      },
+      "label": "Undo",
+      "systemImage": "arrow.uturn.backward"
+    },
+    {
+      "id": "03592464-e535-42be-a52c-9bb3218c20a0",
+      "action": {
+        "redo": {}
+      },
+      "label": "Redo",
+      "systemImage": "arrow.uturn.forward"
+    },
+    {
+      "id": "448ad252-a1b3-4b0d-a497-82c3397aa3eb",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "09090f6b-86f3-4dbd-9dcd-2852d76c91cd",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

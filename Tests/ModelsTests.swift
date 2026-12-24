@@ -78,4 +78,9 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(imported.bottomButtons, custom.bottomButtons)
         XCTAssertEqual(destStore.layouts.count, 2)
     }
+
+    func testAllBuiltInTemplatesDecodeCleanly() {
+        let loaded = Templates.loadAll()
+        XCTAssertEqual(loaded.count, 42)
+    }
 }

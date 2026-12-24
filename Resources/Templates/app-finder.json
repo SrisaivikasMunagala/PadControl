@@ -1,0 +1,53 @@
+{
+  "id": "40a585c5-1201-4e5e-9183-eb3ec1683b60",
+  "name": "Finder",
+  "appBundleID": "com.apple.finder",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "bf18dcc3-ae0b-47df-a460-bd90fa74e882",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 49,
+            "modifiers": 0,
+            "displayString": "Space"
+          }
+        }
+      },
+      "label": "Quick Look",
+      "systemImage": "eye"
+    },
+    {
+      "id": "66121c25-becd-43af-9fdd-b9af37b3f776",
+      "action": {
+        "newTab": {}
+      },
+      "label": "New Tab",
+      "systemImage": "plus.square"
+    },
+    {
+      "id": "fcbb5009-931b-457c-b484-6a4a5e73f473",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1179648,
+            "displayString": "\u2318\u21e7N"
+          }
+        }
+      },
+      "label": "New Folder",
+      "systemImage": "folder.badge.plus"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

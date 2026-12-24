@@ -1,0 +1,41 @@
+{
+  "id": "527b3fa6-2292-402f-9cb1-20977d66966a",
+  "name": "Mac Controls",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "0c8ed6d9-3552-4b7c-a926-ad6545e69f74",
+      "action": {
+        "muteToggle": {}
+      },
+      "label": "Mute",
+      "systemImage": "speaker.slash.fill"
+    },
+    {
+      "id": "848aeb0e-f72e-4224-a8df-7ef452d67c13",
+      "action": {
+        "lockScreen": {}
+      },
+      "label": "Lock",
+      "systemImage": "lock.fill"
+    },
+    {
+      "id": "0ee31fb6-4585-4dfb-bde6-a4c983018e21",
+      "action": {
+        "sleepDisplay": {}
+      },
+      "label": "Sleep",
+      "systemImage": "moon.fill"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}

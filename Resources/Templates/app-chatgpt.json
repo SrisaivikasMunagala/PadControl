@@ -1,0 +1,72 @@
+{
+  "id": "5f38fd43-6b46-4bfa-a49d-5ac0d94355c8",
+  "name": "ChatGPT",
+  "appBundleID": "com.openai.chat",
+  "leftSlider": {
+    "action": "scroll"
+  },
+  "rightSlider": {
+    "action": "zoom"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "ef0cc367-dc21-4ed4-931e-f5dd682be7b4",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 45,
+            "modifiers": 1048576,
+            "displayString": "\u2318N"
+          }
+        }
+      },
+      "label": "New Chat",
+      "systemImage": "plus.bubble"
+    },
+    {
+      "id": "6ca7d011-3311-49b2-a7b8-e8f6fe3a12d7",
+      "action": {
+        "copy": {}
+      },
+      "label": "Copy",
+      "systemImage": "doc.on.doc"
+    },
+    {
+      "id": "091dc91f-0de7-49f8-9b95-d6a0a040f861",
+      "action": {
+        "paste": {}
+      },
+      "label": "Paste",
+      "systemImage": "doc.on.clipboard"
+    }
+  ],
+  "bottomButtons": [
+    {
+      "id": "3e9c5972-f7b5-4075-8141-8c1cf94562da",
+      "action": {
+        "previousTrack": {}
+      },
+      "label": "Previous",
+      "systemImage": "backward.fill"
+    },
+    {
+      "id": "02564573-b407-4e2e-a331-aea526ee36e4",
+      "action": {
+        "playPause": {}
+      },
+      "label": "Play/Pause",
+      "systemImage": "playpause.fill"
+    },
+    {
+      "id": "49110a01-fbc4-47b7-8719-c278e8cdceed",
+      "action": {
+        "nextTrack": {}
+      },
+      "label": "Next",
+      "systemImage": "forward.fill"
+    }
+  ],
+  "gestures": [],
+  "isTemplateCopy": true
+}

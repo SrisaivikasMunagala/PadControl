@@ -1,0 +1,53 @@
+{
+  "id": "7453dfec-7b36-4ee4-b9f7-74fc3dfdee2f",
+  "name": "Presenter",
+  "appBundleID": null,
+  "leftSlider": {
+    "action": "brightness"
+  },
+  "rightSlider": {
+    "action": "volume"
+  },
+  "bottomSlider": null,
+  "buttons": [
+    {
+      "id": "e41a6aef-5005-411b-9310-3cd7328966a6",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 123,
+            "modifiers": 0,
+            "displayString": "\u2190"
+          }
+        }
+      },
+      "label": "Prev Slide",
+      "systemImage": "chevron.left"
+    },
+    {
+      "id": "2a00aedb-75c4-492a-b1fb-4940da1337a6",
+      "action": {
+        "keyboardShortcut": {
+          "_0": {
+            "keyCode": 124,
+            "modifiers": 0,
+            "displayString": "\u2192"
+          }
+        }
+      },
+      "label": "Next Slide",
+      "systemImage": "chevron.right"
+    },
+    {
+      "id": "729b6043-fca1-46bd-b3e8-878bb50605cf",
+      "action": {
+        "showDesktop": {}
+      },
+      "label": "Desktop",
+      "systemImage": "menubar.dock.rectangle"
+    }
+  ],
+  "bottomButtons": [],
+  "gestures": [],
+  "isTemplateCopy": true
+}
