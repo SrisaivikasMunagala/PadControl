@@ -156,4 +156,28 @@ enum SystemAction {
             service = IOIteratorNext(iterator)
         }
     }
+
+    // MARK: - Power / Screen
+
+    static func sleepDisplay() {
+        DispatchQueue.global(qos: .userInitiated).async {
+            let process = Process()
+            process.executableURL = URL(fileURLWithPath: "/usr/bin/pmset")
+            process.arguments = ["displaysleepnow"]
+            do {
+                try process.run()
+                process.waitUntilExit()
+                if process.terminationStatus != 0 {
+                    Log.actions.error("pmset displaysleepnow exited with status \(process.terminationStatus)")
+                }
+            } catch {
+                Log.actions.error("Failed to run pmset displaysleepnow: \(error.localizedDescription)")
+            }
+        }
+    }
+
+    static func lockScreen() {
+        // ⌘⌃Q (keyCode 12 = Q)
+        KeyboardAction.post(keyCode: 12, flags: [.maskCommand, .maskControl])
+    }
 }

@@ -8,7 +8,7 @@ final class AppCoordinator {
     let permissionManager: PermissionManager
 
     private struct ActiveSliderSession {
-        let action: SliderAction
+        let config: SliderConfig
         var engine: SliderEngine
         var cumulativeSteps: Int = 0
     }
@@ -21,6 +21,7 @@ final class AppCoordinator {
 
     private let padQueue = DispatchQueue(label: "com.example.padcontrol.padQueue", qos: .userInteractive)
     private let haptics = Haptics()
+    private let actionExecutor = ActionExecutor()
     private var overlayPanel: OverlayPanel?
     private var multitouchService: MultitouchService?
     private var touchSessionTracker: TouchSessionTracker?
@@ -59,6 +60,7 @@ final class AppCoordinator {
             exitPadMode()
         }
         eventSuppressor?.forceUnfreezeForTermination()
+        KeyboardAction.releaseAllHeldModifiers()
         eventSuppressor?.tearDown()
         activationMonitor?.stop()
         multitouchService?.stop()
@@ -199,6 +201,7 @@ final class AppCoordinator {
             tracker?.setPadActive(false, zoneConfig: ZoneConfiguration())
         }
         eventSuppressor?.deactivate()
+        KeyboardAction.releaseAllHeldModifiers()
         overlayPanel?.hide()
 
         if shouldEmitClick {
@@ -283,7 +286,7 @@ final class AppCoordinator {
             startY: session.startPoint.y,
             initialValue: initialValue
         )
-        activeSliders[session.id] = ActiveSliderSession(action: config.action, engine: engine)
+        activeSliders[session.id] = ActiveSliderSession(config: config, engine: engine)
 
         padState.sliderOverlay = SliderOverlayState(
             symbolName: symbolName(for: config.action),
@@ -300,20 +303,20 @@ final class AppCoordinator {
         for update in updates {
             switch update {
             case .continuousValue(let value):
-                applyContinuousSlider(action: active.action, value: value)
+                applyContinuousSlider(action: active.config.action, value: value)
                 padState.sliderOverlay = SliderOverlayState(
-                    symbolName: symbolName(for: active.action),
-                    label: label(for: active.action),
+                    symbolName: symbolName(for: active.config.action),
+                    label: label(for: active.config.action),
                     progress: value,
                     detentDelta: nil
                 )
             case .detentStep(let step):
                 active.cumulativeSteps += step
                 haptics.performDetent(enabled: store.settings.hapticsEnabled)
-                applyDiscreteSlider(action: active.action, step: step)
+                applyDiscreteSlider(config: active.config, step: step)
                 padState.sliderOverlay = SliderOverlayState(
-                    symbolName: symbolName(for: active.action),
-                    label: "\(label(for: active.action)) \(step > 0 ? "↑" : "↓")",
+                    symbolName: symbolName(for: active.config.action),
+                    label: "\(label(for: active.config.action)) \(step > 0 ? "↑" : "↓")",
                     progress: nil,
                     detentDelta: active.cumulativeSteps
                 )
@@ -334,8 +337,8 @@ final class AppCoordinator {
         }
     }
 
-    private func applyDiscreteSlider(action: SliderAction, step: Int) {
-        switch action {
+    private func applyDiscreteSlider(config: SliderConfig, step: Int) {
+        switch config.action {
         case .scroll:
             let pixels = Int32(step * -120)
             if let ev = CGEvent(
@@ -348,6 +351,12 @@ final class AppCoordinator {
             ) {
                 ev.setIntegerValueField(.eventSourceUserData, value: EventSuppressor.syntheticEventMarker)
                 ev.post(tap: .cghidEventTap)
+            }
+        case .customPair:
+            if step > 0, let shortcut = config.customShortcutPositive {
+                KeyboardAction.post(shortcut: shortcut)
+            } else if step < 0, let shortcut = config.customShortcutNegative {
+                KeyboardAction.post(shortcut: shortcut)
             }
         default:
             break
@@ -447,22 +456,7 @@ final class AppCoordinator {
     private func triggerButton(_ button: ButtonConfig, segmentIndex: Int) {
         haptics.performAction(enabled: store.settings.hapticsEnabled)
         padState.buttonOverlay?.activatedIndex = segmentIndex
-        executeMVPAction(button.action)
-    }
-
-    private func executeMVPAction(_ action: PadAction) {
-        switch action {
-        case .playPause:
-            MediaKeyAction.post(.playPause)
-        case .nextTrack:
-            MediaKeyAction.post(.next)
-        case .previousTrack:
-            MediaKeyAction.post(.previous)
-        case .muteToggle:
-            MediaKeyAction.post(.mute)
-        default:
-            Log.actions.info("Action \(String(describing: action), privacy: .public) deferred to Phase 6.")
-        }
+        actionExecutor.execute(button.action)
     }
 
     private func updateCentreSession(_ session: TouchSession) {

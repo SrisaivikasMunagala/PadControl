@@ -12,12 +12,12 @@ struct SettingsRootView: View {
                     Label("General", systemImage: "gearshape")
                 }
 
-            PadSettingsView()
+            PadSettingsView(store: store)
                 .tabItem {
                     Label("Pad", systemImage: "rectangle.and.hand.point.up.left")
                 }
 
-            ButtonsSettingsView()
+            ButtonsSettingsView(store: store)
                 .tabItem {
                     Label("Buttons", systemImage: "rectangle.grid.3x1")
                 }
