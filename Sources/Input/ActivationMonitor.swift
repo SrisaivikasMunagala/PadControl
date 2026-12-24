@@ -28,7 +28,7 @@ final class ActivationMonitor: @unchecked Sendable {
         guard let tap = CGEvent.tapCreate(
             tap: .cgSessionEventTap,
             place: .headInsertEventTap,
-            options: .listenOnly,
+            options: .defaultTap,
             eventsOfInterest: mask,
             callback: { _, type, event, userInfo in
                 guard let userInfo else { return Unmanaged.passUnretained(event) }
@@ -84,6 +84,7 @@ final class ActivationMonitor: @unchecked Sendable {
         let matched = Self.matches(flags: event.flags, activationKey: key)
         if matched != isCurrentlyActive {
             isCurrentlyActive = matched
+            Log.input.info("Activation state changed: active=\(matched) flags=0x\(String(event.flags.rawValue, radix: 16), privacy: .public)")
             onActivationChanged(matched)
         }
     }

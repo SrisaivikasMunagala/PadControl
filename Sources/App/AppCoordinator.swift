@@ -142,7 +142,7 @@ final class AppCoordinator {
         padQueue.async {
             tracker?.setPadActive(true, zoneConfig: zoneConfig)
         }
-        Log.app.debug("Pad mode ON")
+        Log.app.info("Pad mode ON")
     }
 
     private func exitPadMode() {
@@ -154,7 +154,7 @@ final class AppCoordinator {
             tracker?.setPadActive(false, zoneConfig: ZoneConfiguration())
         }
         eventSuppressor?.deactivate()
-        Log.app.debug("Pad mode OFF")
+        Log.app.info("Pad mode OFF")
     }
 
     private func handleSessionEvent(_ event: TouchSessionEvent) {
