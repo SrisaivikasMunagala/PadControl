@@ -83,4 +83,23 @@ final class ModelsTests: XCTestCase {
         let loaded = Templates.loadAll()
         XCTAssertEqual(loaded.count, 42)
     }
+
+    @MainActor
+    func testCorruptStoreFilesAreBackedUpAndDefaultsRestored() throws {
+        let tempDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PadControlCorrupt-\(UUID().uuidString)", isDirectory: true)
+        try FileManager.default.createDirectory(at: tempDir, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: tempDir) }
+
+        try Data("{not valid json".utf8).write(to: tempDir.appendingPathComponent("settings.json"))
+        try Data("[bad".utf8).write(to: tempDir.appendingPathComponent("layouts.json"))
+
+        let store = Store(directoryURL: tempDir)
+        XCTAssertEqual(store.layouts.count, 1)
+        XCTAssertEqual(store.settings, AppSettings())
+
+        let contents = try FileManager.default.contentsOfDirectory(atPath: tempDir.path)
+        XCTAssertTrue(contents.contains { $0.hasPrefix("settings.corrupt-") && $0.hasSuffix(".json") })
+        XCTAssertTrue(contents.contains { $0.hasPrefix("layouts.corrupt-") && $0.hasSuffix(".json") })
+    }
 }

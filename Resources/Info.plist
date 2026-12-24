@@ -22,5 +22,9 @@
 	<string>1</string>
 	<key>LSUIElement</key>
 	<true/>
+	<key>SUFeedURL</key>
+	<string>https://example.com/padcontrol/appcast.xml</string>
+	<key>SUPublicEDKey</key>
+	<string>PLACEHOLDER_EDDSA_PUBLIC_KEY</string>
 </dict>
 </plist>

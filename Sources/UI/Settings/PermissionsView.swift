@@ -9,10 +9,10 @@ struct PermissionsView: View {
                 .font(.system(size: 40))
                 .foregroundStyle(permissionManager.isAccessibilityGranted ? .green : .orange)
 
-            Text(permissionManager.isAccessibilityGranted ? "Accessibility Permission Granted" : "Accessibility Permission Required")
+            Text(permissionManager.isAccessibilityGranted ? "Accessibility Permission Granted" : "Welcome to PadControl")
                 .font(.headline)
 
-            Text("PadControl needs Accessibility access to freeze the pointer and send keyboard or media actions while you hold the activation key. Touches are never recorded or sent off your Mac.")
+            Text("PadControl turns your trackpad into a temporary control pad only while you hold your activation key. It needs Accessibility access to freeze the pointer and send shortcuts or media actions. Touches are never recorded or sent off your Mac.")
                 .multilineTextAlignment(.center)
                 .foregroundStyle(.secondary)
                 .frame(maxWidth: 460)

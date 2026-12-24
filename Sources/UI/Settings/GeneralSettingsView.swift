@@ -21,11 +21,18 @@ struct GeneralSettingsView: View {
                 }
                 Toggle("Launch at login", isOn: Binding(
                     get: { store.settings.launchAtLogin },
-                    set: {
-                        store.settings.launchAtLogin = $0
-                        store.saveSettings()
+                    set: { enabled in
+                        if LaunchAtLogin.setEnabled(enabled) {
+                            store.settings.launchAtLogin = enabled
+                            store.saveSettings()
+                        }
                     }
                 ))
+                if LaunchAtLogin.status == .requiresApproval {
+                    Text("Requires approval in System Settings → General → Login Items.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                }
             }
 
             Section("Feedback") {

@@ -182,6 +182,10 @@ final class AppCoordinator {
                 if granted != self.padState.hasAccessibilityPermission {
                     self.padState.hasAccessibilityPermission = granted
                     if granted {
+                        if !self.store.settings.hasCompletedOnboarding {
+                            self.store.settings.hasCompletedOnboarding = true
+                            self.store.saveSettings()
+                        }
                         self.startInputPipeline()
                     } else {
                         self.stopInputPipeline()

@@ -20,6 +20,11 @@ settings:
     Release:
       ONLY_ACTIVE_ARCH: NO
 
+packages:
+  Sparkle:
+    url: https://github.com/sparkle-project/Sparkle
+    from: "2.6.0"
+
 targets:
   PadControl:
     type: application
@@ -47,6 +52,10 @@ targets:
         CFBundleDisplayName: PadControl
         CFBundleShortVersionString: "0.1.0"
         CFBundleVersion: "1"
+        SUFeedURL: "https://example.com/padcontrol/appcast.xml"
+        SUPublicEDKey: "PLACEHOLDER_EDDSA_PUBLIC_KEY"
+    dependencies:
+      - package: Sparkle
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.padcontrol

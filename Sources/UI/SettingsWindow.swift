@@ -9,7 +9,7 @@ struct SettingsRootView: View {
     var store: Store
     var permissionManager: PermissionManager
     var coordinator: AppCoordinator
-    @State private var selectedTab: SettingsTab = .general
+    @Binding var selectedTab: SettingsTab
 
     var body: some View {
         TabView(selection: $selectedTab) {
@@ -58,9 +58,24 @@ struct SettingsRootView: View {
 }
 
 @MainActor
+@Observable
+private final class SettingsTabBox {
+    var tab: SettingsTab = .general
+}
+
+@MainActor
 final class SettingsWindowController: NSWindowController {
+    private let selectedTabBox: SettingsTabBox
+
     init(store: Store, permissionManager: PermissionManager, coordinator: AppCoordinator) {
-        let rootView = SettingsRootView(store: store, permissionManager: permissionManager, coordinator: coordinator)
+        let box = SettingsTabBox()
+        self.selectedTabBox = box
+        let rootView = SettingsRootView(
+            store: store,
+            permissionManager: permissionManager,
+            coordinator: coordinator,
+            selectedTab: Binding(get: { box.tab }, set: { box.tab = $0 })
+        )
         let hostingController = NSHostingController(rootView: rootView)
         let window = NSWindow(contentViewController: hostingController)
         window.title = "PadControl Settings"
@@ -76,7 +91,10 @@ final class SettingsWindowController: NSWindowController {
         fatalError("init(coder:) has not been implemented")
     }
 
-    func show() {
+    func show(tab: SettingsTab? = nil) {
+        if let tab {
+            selectedTabBox.tab = tab
+        }
         NSApp.activate(ignoringOtherApps: true)
         showWindow(nil)
         window?.makeKeyAndOrderFront(nil)
