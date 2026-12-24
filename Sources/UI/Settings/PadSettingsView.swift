@@ -150,8 +150,20 @@ struct PadSettingsView: View {
                     }
                 )) {
                     ForEach(SliderAction.allCases, id: \.self) { action in
-                        Text(action.displayName).tag(action)
+                        if action == .keyboardBrightness && !KeyboardBrightnessController.shared.isAvailable {
+                            Text("\(action.displayName) (Unavailable on this Mac)")
+                                .tag(action)
+                                .disabled(true)
+                        } else {
+                            Text(action.displayName).tag(action)
+                        }
                     }
+                }
+
+                if config.action == .keyboardBrightness && !KeyboardBrightnessController.shared.isAvailable {
+                    Text("Keyboard backlight control is not available on this Mac.")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
                 }
 
                 if config.action == .customPair {

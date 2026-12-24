@@ -33,7 +33,7 @@ struct PermissionsView: View {
             }
 
             if !permissionManager.isAccessibilityGranted {
-                Text("Note: Because dev builds are ad-hoc signed, rebuilding PadControl invalidates prior Accessibility grants. If it's already toggled ON in System Settings, toggle it OFF and back ON (or remove with '−' and re-add).")
+                Text("If you just toggled Accessibility ON in System Settings, click Refresh Status or restart PadControl.")
                     .font(.caption)
                     .foregroundStyle(.secondary)
                     .multilineTextAlignment(.center)

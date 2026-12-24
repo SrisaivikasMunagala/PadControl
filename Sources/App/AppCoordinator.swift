@@ -274,8 +274,11 @@ final class AppCoordinator {
             }
 
         case .ended(let session):
-            if activeSliders.removeValue(forKey: session.id) != nil, activeSliders.isEmpty {
-                padState.sliderOverlay = nil
+            if let endedSlider = activeSliders.removeValue(forKey: session.id) {
+                endSliderSession(endedSlider)
+                if activeSliders.isEmpty {
+                    padState.sliderOverlay = nil
+                }
             } else if let btnSession = activeButtonSessions.removeValue(forKey: session.id) {
                 endButtonSession(session, active: btnSession)
             } else if activeCentreSessions.remove(session.id) != nil {
@@ -283,8 +286,11 @@ final class AppCoordinator {
             }
 
         case .cancelled(let session):
-            if activeSliders.removeValue(forKey: session.id) != nil, activeSliders.isEmpty {
-                padState.sliderOverlay = nil
+            if let cancelledSlider = activeSliders.removeValue(forKey: session.id) {
+                endSliderSession(cancelledSlider)
+                if activeSliders.isEmpty {
+                    padState.sliderOverlay = nil
+                }
             }
             if activeButtonSessions.removeValue(forKey: session.id) != nil, activeButtonSessions.isEmpty {
                 padState.buttonOverlay = nil
@@ -311,6 +317,8 @@ final class AppCoordinator {
             initialValue = SystemAction.getVolume() ?? 0.5
         case .brightness:
             initialValue = SystemAction.getBrightness() ?? 0.5
+        case .keyboardBrightness:
+            initialValue = KeyboardBrightnessController.shared.getBrightness() ?? 0.5
         default:
             initialValue = 0.5
         }
@@ -366,8 +374,16 @@ final class AppCoordinator {
             SystemAction.setVolume(value)
         case .brightness:
             SystemAction.setBrightness(value)
+        case .keyboardBrightness:
+            KeyboardBrightnessController.shared.setBrightness(value)
         default:
             break
+        }
+    }
+
+    private func endSliderSession(_ active: ActiveSliderSession) {
+        if active.config.action == .switchApps {
+            KeyboardAction.releaseModifier(keyCode: 55)
         }
     }
 
@@ -385,6 +401,27 @@ final class AppCoordinator {
             ) {
                 ev.setIntegerValueField(.eventSourceUserData, value: EventSuppressor.syntheticEventMarker)
                 ev.post(tap: .cghidEventTap)
+            }
+        case .zoom:
+            let keyCode: UInt16 = step > 0 ? 24 : 27 // = (+) or -
+            KeyboardAction.post(keyCode: keyCode, flags: .maskCommand)
+        case .switchApps:
+            KeyboardAction.holdModifier(keyCode: 55, flags: .maskCommand)
+            let flags: CGEventFlags = step > 0 ? .maskCommand : [.maskCommand, .maskShift]
+            KeyboardAction.post(keyCode: 48, flags: flags) // Tab / ⇧Tab
+        case .switchTabs:
+            let flags: CGEventFlags = step > 0 ? .maskControl : [.maskControl, .maskShift]
+            KeyboardAction.post(keyCode: 48, flags: flags) // ⌃Tab / ⌃⇧Tab
+        case .switchDesktops:
+            let keyCode: UInt16 = step > 0 ? 124 : 123 // → or ←
+            KeyboardAction.post(keyCode: keyCode, flags: [.maskControl, .maskSecondaryFn])
+        case .undoRedo:
+            let flags: CGEventFlags = step > 0 ? [.maskCommand, .maskShift] : .maskCommand
+            KeyboardAction.post(keyCode: 6, flags: flags) // ⌘⇧Z / ⌘Z
+        case .mediaScrub:
+            let keyCode: UInt16 = step > 0 ? 124 : 123 // → or ←
+            for _ in 0..<5 {
+                KeyboardAction.post(keyCode: keyCode, flags: .maskSecondaryFn)
             }
         case .customPair:
             if step > 0, let shortcut = config.customShortcutPositive {

@@ -12,7 +12,7 @@ settings:
     MACOSX_DEPLOYMENT_TARGET: "14.0"
     ARCHS: "arm64 x86_64"
     CODE_SIGN_STYLE: Manual
-    CODE_SIGN_IDENTITY: "-"
+    CODE_SIGN_IDENTITY: "Apple Development: Srisaivikas Munagala (RP997Q287F)"
     ENABLE_HARDENED_RUNTIME: YES
   configs:
     Debug:

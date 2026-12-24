@@ -13,9 +13,9 @@ enum SliderUpdate: Equatable, Sendable {
 extension SliderAction {
     var mode: SliderMode {
         switch self {
-        case .volume, .brightness, .keyboardBrightness, .mediaScrub:
+        case .volume, .brightness, .keyboardBrightness:
             return .continuous
-        case .scroll, .zoom, .switchApps, .switchTabs, .switchDesktops, .undoRedo, .customPair:
+        case .scroll, .zoom, .switchApps, .switchTabs, .switchDesktops, .undoRedo, .mediaScrub, .customPair:
             return .discrete
         }
     }

@@ -19,3 +19,7 @@
 ## Phase 2 — Input Pipeline Notes
 - `ActivationMonitor` must use `.defaultTap` (not `.listenOnly`), because `.listenOnly` requires Input Monitoring permission whereas `.defaultTap` works under Accessibility alone.
 - `EventSuppressor` must use `.cghidEventTap` (not `.cgSessionEventTap`), because `CGAssociateMouseAndMouseCursorPosition(0)` only freezes cursor movement when `PadControl` is frontmost; `.cghidEventTap` drops `mouseMoved` / click events at the HID level before WindowServer moves the cursor in any app.
+
+## Phase 8 — Sliders, the rest
+- **Keyboard Brightness (§11.7):** Implemented `KeyboardBrightnessController` probing `CoreBrightness.framework` (`KeyboardBrightnessClient`) with `isAvailable` check and disabling the option in `PadSettingsView` when unavailable.
+- **Media Scrub (§11.8):** Using the arrow-key fallback (5 `←`/`→` presses per detent in the front media app) rather than private `MediaRemote.framework` due to macOS entitlement restrictions.
