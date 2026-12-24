@@ -15,3 +15,7 @@
   - Palm resting: `size` starts at `3.4–8.3` on `st=1` and reaches **`8.9–13.28`** (`majorAxis` `44–68`, `minorAxis` `18–33`).
   - **Calibration decision:** `size` is NOT normalized to `0..1`. Use `palmSizeThreshold = 2.5` (instead of `0.35`) so normal fingers pass and palms are rejected cleanly.
 - **Magic Trackpad:** Not connected during Phase 1 capture; `MTDeviceCreateList()` + `MTDeviceIsBuiltIn()` + `MTDeviceGetDeviceID()` are wired to support multiple simultaneous devices.
+
+## Phase 2 — Input Pipeline Notes
+- `ActivationMonitor` must use `.defaultTap` (not `.listenOnly`), because `.listenOnly` requires Input Monitoring permission whereas `.defaultTap` works under Accessibility alone.
+- `EventSuppressor` must use `.cghidEventTap` (not `.cgSessionEventTap`), because `CGAssociateMouseAndMouseCursorPosition(0)` only freezes cursor movement when `PadControl` is frontmost; `.cghidEventTap` drops `mouseMoved` / click events at the HID level before WindowServer moves the cursor in any app.
