@@ -22,7 +22,7 @@ struct PadSettingsView: View {
     var store: Store
 
     private var globalIndex: Int {
-        store.layouts.firstIndex(where: { $0.appBundleID == nil }) ?? 0
+        store.selectedLayoutIndex
     }
 
     private var layout: Layout {

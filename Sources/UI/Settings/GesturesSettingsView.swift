@@ -7,7 +7,7 @@ struct GesturesSettingsView: View {
     @State private var trainer: GestureTrainer?
 
     private var globalIndex: Int {
-        store.layouts.firstIndex(where: { $0.appBundleID == nil }) ?? 0
+        store.selectedLayoutIndex
     }
 
     private var gestures: [GestureBinding] {

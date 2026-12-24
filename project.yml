@@ -30,6 +30,7 @@ targets:
       - path: Sources/Input
       - path: Sources/Engine
       - path: Sources/Actions
+      - path: Sources/Layouts
       - path: Sources/UI
       - path: Sources/Services
       - path: Resources/Assets.xcassets

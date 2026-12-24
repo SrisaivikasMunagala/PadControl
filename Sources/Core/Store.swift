@@ -1,3 +1,4 @@
+import AppKit
 import Foundation
 import Observation
 
@@ -6,6 +7,7 @@ import Observation
 final class Store {
     var settings: AppSettings
     var layouts: [Layout]
+    var selectedLayoutID: UUID?
 
     private let directoryURL: URL
     private let settingsURL: URL
@@ -28,6 +30,62 @@ final class Store {
 
         ensureDirectoryExists()
         loadOrSeed()
+        self.selectedLayoutID = layouts.first(where: { $0.appBundleID == nil })?.id ?? layouts.first?.id
+    }
+
+    var selectedLayoutIndex: Int {
+        if let id = selectedLayoutID, let idx = layouts.firstIndex(where: { $0.id == id }) {
+            return idx
+        }
+        return layouts.firstIndex(where: { $0.appBundleID == nil }) ?? 0
+    }
+
+    func exportLayoutData(_ layout: Layout) throws -> Data {
+        let encoder = JSONEncoder()
+        encoder.outputFormatting = [.prettyPrinted, .sortedKeys]
+        return try encoder.encode(layout)
+    }
+
+    @discardableResult
+    func importLayout(from data: Data) throws -> Layout {
+        var decoded = try JSONDecoder().decode(Layout.self, from: data)
+        decoded.id = UUID()
+        layouts.append(decoded)
+        saveLayouts()
+        return decoded
+    }
+
+    func missingTargets(in layout: Layout) -> [String] {
+        var missing: [String] = []
+        if let bundleID = layout.appBundleID,
+           NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) == nil {
+            missing.append("App not installed: \(bundleID)")
+        }
+
+        let actions = layout.buttons.map(\.action)
+            + layout.bottomButtons.map(\.action)
+            + layout.gestures.map(\.action)
+
+        for action in actions {
+            switch action {
+            case .openApp(let bundleID):
+                if NSWorkspace.shared.urlForApplication(withBundleIdentifier: bundleID) == nil {
+                    missing.append("Missing app: \(bundleID)")
+                }
+            case .openFile(let path):
+                if !FileManager.default.fileExists(atPath: path) {
+                    missing.append("Missing file: \(path)")
+                }
+            case .openFolder(let path):
+                var isDir: ObjCBool = false
+                if !FileManager.default.fileExists(atPath: path, isDirectory: &isDir) || !isDir.boolValue {
+                    missing.append("Missing folder: \(path)")
+                }
+            default:
+                break
+            }
+        }
+        return missing
     }
 
     func saveSettings() {

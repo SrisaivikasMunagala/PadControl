@@ -22,6 +22,7 @@ final class AppCoordinator {
     private let padQueue = DispatchQueue(label: "com.example.padcontrol.padQueue", qos: .userInteractive)
     private let haptics = Haptics()
     private let actionExecutor = ActionExecutor()
+    private var layoutManager: LayoutManager?
     private var overlayPanel: OverlayPanel?
     private var multitouchService: MultitouchService?
     private var touchSessionTracker: TouchSessionTracker?
@@ -44,7 +45,11 @@ final class AppCoordinator {
         self.overlayPanel = OverlayPanel(padState: padState)
 
         self.padState.hasAccessibilityPermission = permissionManager.isAccessibilityGranted
-        self.padState.currentLayoutName = currentGlobalLayout().name
+        let lm = LayoutManager(store: store) { [weak self] newLayout in
+            self?.handleActiveLayoutChanged(newLayout)
+        }
+        self.layoutManager = lm
+        self.padState.currentLayoutName = lm.activeLayout.name
 
         setupInputPipeline()
         startPermissionPolling()
@@ -67,6 +72,7 @@ final class AppCoordinator {
         eventSuppressor?.tearDown()
         activationMonitor?.stop()
         multitouchService?.stop()
+        layoutManager?.stop()
         inputPipelineStarted = false
         Log.app.info("AppCoordinator shut down cleanly.")
     }
@@ -185,7 +191,7 @@ final class AppCoordinator {
         guard padState.hasAccessibilityPermission else { return }
         guard padState.mode == .off else { return }
 
-        let layout = currentGlobalLayout()
+        let layout = activeLayout
         let zoneConfig = ZoneConfiguration(layout: layout, centreEnabled: true)
         padState.currentLayoutName = layout.name
         padState.sliderOverlay = nil
@@ -253,11 +259,11 @@ final class AppCoordinator {
             case .buttons:
                 padState.sliderOverlay = nil
                 padState.strokeOverlay = nil
-                startButtonSession(session, buttons: currentGlobalLayout().buttons)
+                startButtonSession(session, buttons: activeLayout.buttons)
             case .bottomButtons:
                 padState.sliderOverlay = nil
                 padState.strokeOverlay = nil
-                startButtonSession(session, buttons: currentGlobalLayout().bottomButtons)
+                startButtonSession(session, buttons: activeLayout.bottomButtons)
             case .centre:
                 activeCentreSessions.insert(session.id)
             case .ignored:
@@ -302,7 +308,7 @@ final class AppCoordinator {
     }
 
     private func startSliderSession(_ session: TouchSession, side: SliderSide) {
-        let layout = currentGlobalLayout()
+        let layout = activeLayout
         let config: SliderConfig?
         switch side {
         case .left: config = layout.leftSlider
@@ -548,7 +554,7 @@ final class AppCoordinator {
             pendingClickPassThrough = false
             let t0 = session.startPoint.t
             let stroke = session.points.map { StrokePoint(x: $0.x, y: $0.y, t: $0.t - t0) }
-            let templates = currentGlobalLayout().gestures
+            let templates = activeLayout.gestures
             if let match = GestureRecognizer.recognize(candidate: stroke, templates: templates) {
                 haptics.performAction(enabled: store.settings.hapticsEnabled)
                 padState.strokeOverlay = StrokeOverlayState(
@@ -606,7 +612,18 @@ final class AppCoordinator {
         up.post(tap: .cghidEventTap)
     }
 
-    private func currentGlobalLayout() -> Layout {
-        store.layouts.first(where: { $0.appBundleID == nil }) ?? Store.defaultGlobalLayout()
+    private var activeLayout: Layout {
+        layoutManager?.activeLayout ?? store.layouts.first(where: { $0.appBundleID == nil }) ?? Store.defaultGlobalLayout()
+    }
+
+    private func handleActiveLayoutChanged(_ newLayout: Layout) {
+        padState.currentLayoutName = newLayout.name
+        if padState.mode == .active {
+            let zoneConfig = ZoneConfiguration(layout: newLayout, centreEnabled: true)
+            let tracker = self.touchSessionTracker
+            padQueue.async {
+                tracker?.updateZoneConfig(zoneConfig)
+            }
+        }
     }
 }

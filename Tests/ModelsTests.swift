@@ -41,4 +41,41 @@ final class ModelsTests: XCTestCase {
         XCTAssertEqual(store.layouts.count, 1)
         XCTAssertNil(store.layouts.first?.appBundleID)
     }
+
+    @MainActor
+    func testLayoutExportImportAssignsFreshUUIDAndPreservesBindings() throws {
+        let sourceDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PadControlSrc-\(UUID().uuidString)", isDirectory: true)
+        let destDir = FileManager.default.temporaryDirectory
+            .appendingPathComponent("PadControlDst-\(UUID().uuidString)", isDirectory: true)
+        defer {
+            try? FileManager.default.removeItem(at: sourceDir)
+            try? FileManager.default.removeItem(at: destDir)
+        }
+
+        let sourceStore = Store(directoryURL: sourceDir)
+        let custom = Layout(
+            name: "Safari",
+            appBundleID: "com.apple.Safari",
+            leftSlider: SliderConfig(action: .scroll),
+            rightSlider: SliderConfig(action: .zoom),
+            bottomSlider: nil,
+            buttons: [ButtonConfig(action: .newTab, label: "New Tab", systemImage: "plus.square")],
+            bottomButtons: [ButtonConfig(action: .reload, label: "Reload", systemImage: "arrow.clockwise")],
+            gestures: []
+        )
+        let data = try sourceStore.exportLayoutData(custom)
+
+        let destStore = Store(directoryURL: destDir)
+        let imported = try destStore.importLayout(from: data)
+
+        XCTAssertNotEqual(imported.id, custom.id)
+        XCTAssertEqual(imported.name, custom.name)
+        XCTAssertEqual(imported.appBundleID, custom.appBundleID)
+        XCTAssertEqual(imported.leftSlider, custom.leftSlider)
+        XCTAssertEqual(imported.rightSlider, custom.rightSlider)
+        XCTAssertEqual(imported.buttons, custom.buttons)
+        XCTAssertEqual(imported.bottomButtons, custom.bottomButtons)
+        XCTAssertEqual(destStore.layouts.count, 2)
+    }
 }
