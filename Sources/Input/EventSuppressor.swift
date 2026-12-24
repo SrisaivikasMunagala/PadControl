@@ -1,3 +1,4 @@
+import AppKit
 import CoreGraphics
 import Foundation
 import os
@@ -9,6 +10,7 @@ final class EventSuppressor: @unchecked Sendable {
     private var runLoopSource: CFRunLoopSource?
     private var watchdogTimer: DispatchSourceTimer?
     private let isSuppressedLock = OSAllocatedUnfairLock<Bool>(initialState: false)
+    private let loggedFirstSwallowLock = OSAllocatedUnfairLock<Bool>(initialState: false)
     private let frozenLocationLock = OSAllocatedUnfairLock<CGPoint>(initialState: .zero)
 
     private let lastFrameTimestampProvider: @Sendable () -> TimeInterval
@@ -87,6 +89,7 @@ final class EventSuppressor: @unchecked Sendable {
             return false
         }
         guard !alreadyActive else { return }
+        loggedFirstSwallowLock.withLock { $0 = false }
 
         if let currentLoc = CGEvent(source: nil)?.location {
             frozenLocationLock.withLock { $0 = currentLoc }
@@ -139,6 +142,21 @@ final class EventSuppressor: @unchecked Sendable {
 
         if event.getIntegerValueField(.eventSourceUserData) == Self.syntheticEventMarker {
             return Unmanaged.passUnretained(event)
+        }
+
+        let shouldLog = loggedFirstSwallowLock.withLock { logged -> Bool in
+            if logged { return false }
+            logged = true
+            return true
+        }
+        if shouldLog {
+            let frontID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "unknown"
+            Log.input.info("EventSuppressor swallowing type=\(type.rawValue) frontApp=\(frontID, privacy: .public)")
+        }
+
+        if type == .mouseMoved || type == .leftMouseDragged || type == .rightMouseDragged || type == .otherMouseDragged {
+            let loc = frozenLocationLock.withLock { $0 }
+            CGWarpMouseCursorPosition(loc)
         }
 
         return nil
