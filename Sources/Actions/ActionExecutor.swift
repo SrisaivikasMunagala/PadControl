@@ -1,3 +1,4 @@
+import AppKit
 import CoreGraphics
 import Foundation
 
@@ -27,9 +28,14 @@ final class ActionExecutor: ActionExecuting {
         case .screenshotFull:
             KeyboardAction.post(keyCode: 20, flags: [.maskCommand, .maskShift]) // ⌘⇧3
         case .missionControl:
-            KeyboardAction.post(keyCode: 126, flags: .maskControl) // ⌃↑
+            let mcURL = URL(fileURLWithPath: "/System/Applications/Mission Control.app")
+            if FileManager.default.fileExists(atPath: mcURL.path) {
+                NSWorkspace.shared.open(mcURL)
+            } else {
+                KeyboardAction.post(keyCode: 126, flags: [.maskControl, .maskSecondaryFn])
+            }
         case .appWindows:
-            KeyboardAction.post(keyCode: 125, flags: .maskControl) // ⌃↓
+            KeyboardAction.post(keyCode: 125, flags: [.maskControl, .maskSecondaryFn]) // ⌃↓
         case .showDesktop:
             KeyboardAction.post(keyCode: 103, flags: .maskSecondaryFn) // F11
         case .spotlight:

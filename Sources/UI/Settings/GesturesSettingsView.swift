@@ -142,9 +142,9 @@ private struct GestureTrainerSheet: View {
                 .padding(8)
 
                 if trainer.samples.isEmpty && trainer.livePoints.isEmpty {
-                    Text("Touch & draw on your trackpad")
+                    Text(trainer.isArmed ? "Draw on your trackpad now…" : "Click Start, then draw on your trackpad")
                         .font(.caption)
-                        .foregroundStyle(.tertiary)
+                        .foregroundStyle(trainer.isArmed ? Color.accentColor : .secondary)
                 }
             }
             .frame(height: 170)
@@ -152,17 +152,24 @@ private struct GestureTrainerSheet: View {
             HStack {
                 Text("Samples: \(trainer.samples.count) / \(trainer.targetSampleCount)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(!trainer.isCollecting ? .green : .secondary)
-                if !trainer.isCollecting {
+                    .foregroundStyle(trainer.samples.count >= trainer.targetSampleCount ? .green : .secondary)
+                if trainer.samples.count >= trainer.targetSampleCount {
                     Text("• Done")
                         .font(.caption)
                         .foregroundStyle(.green)
                 }
                 Spacer()
+                if trainer.samples.count < trainer.targetSampleCount {
+                    Button(trainer.isArmed ? "Recording…" : "Start") {
+                        trainer.startRecording()
+                    }
+                    .buttonStyle(.borderedProminent)
+                    .disabled(trainer.isArmed)
+                }
                 Button("Clear Samples") {
                     trainer.clearSamples()
                 }
-                .disabled(trainer.samples.isEmpty)
+                .disabled(trainer.samples.isEmpty && !trainer.isArmed)
             }
 
             if let conflict = trainer.conflictingGestureName {

@@ -13,6 +13,7 @@ final class GestureTrainer {
     var livePoints: [TouchPoint] = []
     var conflictingGestureName: String? = nil
     var overrideConflict: Bool = false
+    var isArmed: Bool = false
     var targetSampleCount: Int
 
     private let existingBindings: [GestureBinding]
@@ -32,7 +33,7 @@ final class GestureTrainer {
     }
 
     var isCollecting: Bool {
-        samples.count < targetSampleCount
+        isArmed && samples.count < targetSampleCount
     }
 
     var isReadyToSave: Bool {
@@ -46,11 +47,19 @@ final class GestureTrainer {
         return true
     }
 
+    func startRecording() {
+        guard samples.count < targetSampleCount else { return }
+        isArmed = true
+    }
+
     func addSample(_ stroke: [StrokePoint]) {
         guard isCollecting else { return }
         guard stroke.count >= CentreClassifier.minStrokePointCount else { return }
         samples.append(stroke)
         livePoints = []
+        if samples.count >= targetSampleCount {
+            isArmed = false
+        }
         checkConflicts()
     }
 
@@ -59,6 +68,7 @@ final class GestureTrainer {
         livePoints = []
         conflictingGestureName = nil
         overrideConflict = false
+        isArmed = false
         targetSampleCount = Self.requiredSamples
     }
 
