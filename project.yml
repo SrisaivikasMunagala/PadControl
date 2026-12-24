@@ -56,3 +56,15 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.padcontrol.tests
         GENERATE_INFOPLIST_FILE: YES
+
+  MultitouchSpike:
+    type: tool
+    platform: macOS
+    sources:
+      - path: Sources/Spike
+      - path: Sources/Input/MultitouchBridge.h
+      - path: Sources/Input/MultitouchBridge.c
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.example.padcontrol.spike
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Input/MultitouchBridge.h
