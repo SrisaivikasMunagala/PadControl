@@ -18,14 +18,26 @@ struct PermissionsView: View {
                 .frame(maxWidth: 460)
 
             HStack(spacing: 12) {
+                Button("Grant Accessibility…") {
+                    permissionManager.requestPermissionAndOpenSettings()
+                }
+                .buttonStyle(.borderedProminent)
+
                 Button("Open System Settings") {
                     permissionManager.openAccessibilitySettings()
                 }
-                .buttonStyle(.borderedProminent)
 
                 Button("Refresh Status") {
                     permissionManager.refresh()
                 }
+            }
+
+            if !permissionManager.isAccessibilityGranted {
+                Text("Note: Because dev builds are ad-hoc signed, rebuilding PadControl invalidates prior Accessibility grants. If it's already toggled ON in System Settings, toggle it OFF and back ON (or remove with '−' and re-add).")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 460)
             }
         }
         .padding(32)

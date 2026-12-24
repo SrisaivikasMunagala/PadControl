@@ -13,9 +13,19 @@ final class PermissionManager {
 
     @discardableResult
     func refresh() -> Bool {
-        let granted = AXIsProcessTrusted()
+        let options = ["AXTrustedCheckOptionPrompt": false] as CFDictionary
+        let granted = AXIsProcessTrustedWithOptions(options)
         isAccessibilityGranted = granted
         return granted
+    }
+
+    func requestPermissionAndOpenSettings() {
+        let options = ["AXTrustedCheckOptionPrompt": true] as CFDictionary
+        let granted = AXIsProcessTrustedWithOptions(options)
+        isAccessibilityGranted = granted
+        if !granted {
+            openAccessibilitySettings()
+        }
     }
 
     func openAccessibilitySettings() {
