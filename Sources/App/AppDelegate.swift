@@ -77,7 +77,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         if settingsWindowController == nil {
             settingsWindowController = SettingsWindowController(
                 store: coordinator.store,
-                permissionManager: coordinator.permissionManager
+                permissionManager: coordinator.permissionManager,
+                coordinator: coordinator
             )
         }
         settingsWindowController?.show()

@@ -33,6 +33,9 @@ final class AppCoordinator {
     private var activeButtonSessions: [Int: ActiveButtonSession] = [:]
     private var activeCentreSessions: Set<Int> = []
     private var pendingClickPassThrough = false
+    private var isTrainingGesture = false
+    private var onTrainingLivePoints: (([TouchPoint]) -> Void)?
+    private var onTrainingStrokeCompleted: (([StrokePoint]) -> Void)?
 
     init() {
         self.store = Store()
@@ -66,6 +69,29 @@ final class AppCoordinator {
         multitouchService?.stop()
         inputPipelineStarted = false
         Log.app.info("AppCoordinator shut down cleanly.")
+    }
+
+    func beginGestureTraining(
+        onLivePoints: @escaping ([TouchPoint]) -> Void,
+        onStrokeCompleted: @escaping ([StrokePoint]) -> Void
+    ) {
+        isTrainingGesture = true
+        onTrainingLivePoints = onLivePoints
+        onTrainingStrokeCompleted = onStrokeCompleted
+        let tracker = self.touchSessionTracker
+        padQueue.async {
+            tracker?.setTrainingMode(true)
+        }
+    }
+
+    func endGestureTraining() {
+        isTrainingGesture = false
+        onTrainingLivePoints = nil
+        onTrainingStrokeCompleted = nil
+        let tracker = self.touchSessionTracker
+        padQueue.async {
+            tracker?.setTrainingMode(false)
+        }
     }
 
     private func setupInputPipeline() {
@@ -211,6 +237,10 @@ final class AppCoordinator {
     }
 
     private func handleSessionEvent(_ event: TouchSessionEvent) {
+        if isTrainingGesture && padState.mode == .off {
+            handleTrainingEvent(event)
+            return
+        }
         guard padState.mode == .active else { return }
 
         switch event {
@@ -473,14 +503,47 @@ final class AppCoordinator {
     }
 
     private func endCentreSession(_ session: TouchSession) {
-        padState.strokeOverlay = nil
         switch CentreClassifier.classify(points: session.points) {
         case .tap:
+            padState.strokeOverlay = nil
             pendingClickPassThrough = true
         case .stroke:
             pendingClickPassThrough = false
+            let t0 = session.startPoint.t
+            let stroke = session.points.map { StrokePoint(x: $0.x, y: $0.y, t: $0.t - t0) }
+            let templates = currentGlobalLayout().gestures
+            if let match = GestureRecognizer.recognize(candidate: stroke, templates: templates) {
+                haptics.performAction(enabled: store.settings.hapticsEnabled)
+                padState.strokeOverlay = StrokeOverlayState(
+                    points: session.points,
+                    recognizedLabel: match.binding.name
+                )
+                actionExecutor.execute(match.binding.action)
+                DispatchQueue.main.asyncAfter(deadline: .now() + 0.45) { [weak self] in
+                    guard let self, self.activeCentreSessions.isEmpty else { return }
+                    self.padState.strokeOverlay = nil
+                }
+            } else {
+                padState.strokeOverlay = nil
+            }
         case .none:
-            break
+            padState.strokeOverlay = nil
+        }
+    }
+
+    private func handleTrainingEvent(_ event: TouchSessionEvent) {
+        switch event {
+        case .started(let session), .moved(let session):
+            onTrainingLivePoints?(session.points)
+        case .ended(let session):
+            onTrainingLivePoints?([])
+            if CentreClassifier.classify(points: session.points) == .stroke {
+                let t0 = session.startPoint.t
+                let stroke = session.points.map { StrokePoint(x: $0.x, y: $0.y, t: $0.t - t0) }
+                onTrainingStrokeCompleted?(stroke)
+            }
+        case .cancelled:
+            onTrainingLivePoints?([])
         }
     }
 

@@ -80,8 +80,7 @@ struct OverlayView: View {
                 ZStack {
                     RoundedRectangle(cornerRadius: 14, style: .continuous)
                         .fill(isActivated ? Color.accentColor.opacity(0.45) : (isHighlighted ? Color.primary.opacity(0.16) : Color.clear))
-                    Image(systemName: button.systemImage)
-                        .font(.system(size: 14, weight: .semibold))
+                    PadActionIconView(action: button.action, systemImage: button.systemImage, size: 18)
                         .foregroundStyle(isHighlighted || isActivated ? .primary : .secondary)
                 }
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

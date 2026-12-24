@@ -43,6 +43,7 @@ final class TouchSessionTracker: @unchecked Sendable {
 
     private var deviceStates: [UInt64: DeviceState] = [:]
     private var isPadActive: Bool = false
+    private var isTrainingMode: Bool = false
     private var zoneConfig: ZoneConfiguration = ZoneConfiguration()
     private let palmSizeThreshold: Double
     private let onEvent: @Sendable (TouchSessionEvent) -> Void
@@ -65,6 +66,15 @@ final class TouchSessionTracker: @unchecked Sendable {
         self.isPadActive = active
         self.zoneConfig = zoneConfig
         if !active {
+            cancelAllSessions()
+            deviceStates.removeAll()
+            fingerCountLock.withLock { $0 = 0 }
+        }
+    }
+
+    func setTrainingMode(_ training: Bool) {
+        self.isTrainingMode = training
+        if !training && !isPadActive {
             cancelAllSessions()
             deviceStates.removeAll()
             fingerCountLock.withLock { $0 = 0 }
@@ -116,7 +126,7 @@ final class TouchSessionTracker: @unchecked Sendable {
         let fingerCount = activeFingerTouches.count
         fingerCountLock.withLock { $0 = fingerCount }
 
-        guard isPadActive else {
+        guard isPadActive || isTrainingMode else {
             deviceStates[deviceID] = state
             return
         }
@@ -169,7 +179,7 @@ final class TouchSessionTracker: @unchecked Sendable {
             state.sessions[touch.identifier] = existing
             onEvent(.moved(existing))
         } else {
-            let zone = ZoneRouter.route(x: touch.x, y: touch.y, config: zoneConfig)
+            let zone: PadZone = isTrainingMode ? .centre : ZoneRouter.route(x: touch.x, y: touch.y, config: zoneConfig)
             guard zone != .ignored else {
                 deviceStates[deviceID] = state
                 return

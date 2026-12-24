@@ -4,6 +4,7 @@ import SwiftUI
 struct SettingsRootView: View {
     var store: Store
     var permissionManager: PermissionManager
+    var coordinator: AppCoordinator
 
     var body: some View {
         TabView {
@@ -22,7 +23,7 @@ struct SettingsRootView: View {
                     Label("Buttons", systemImage: "rectangle.grid.3x1")
                 }
 
-            GesturesSettingsView()
+            GesturesSettingsView(store: store, coordinator: coordinator)
                 .tabItem {
                     Label("Gestures", systemImage: "scribble.variable")
                 }
@@ -43,8 +44,8 @@ struct SettingsRootView: View {
 
 @MainActor
 final class SettingsWindowController: NSWindowController {
-    init(store: Store, permissionManager: PermissionManager) {
-        let rootView = SettingsRootView(store: store, permissionManager: permissionManager)
+    init(store: Store, permissionManager: PermissionManager, coordinator: AppCoordinator) {
+        let rootView = SettingsRootView(store: store, permissionManager: permissionManager, coordinator: coordinator)
         let hostingController = NSHostingController(rootView: rootView)
         let window = NSWindow(contentViewController: hostingController)
         window.title = "PadControl Settings"

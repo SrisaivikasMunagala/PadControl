@@ -87,7 +87,7 @@ struct ButtonsSettingsView: View {
                         }
                     }
                 } label: {
-                    Image(systemName: button.systemImage)
+                    PadActionIconView(action: button.action, systemImage: button.systemImage, size: 18)
                         .frame(width: 24, height: 24)
                 }
                 .frame(width: 44)
