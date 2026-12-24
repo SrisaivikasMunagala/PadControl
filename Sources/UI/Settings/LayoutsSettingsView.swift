@@ -12,6 +12,15 @@ struct LayoutsSettingsView: View {
         store.layouts.first { $0.id == store.selectedLayoutID } ?? store.layouts.first
     }
 
+    private var primaryGlobalLayoutID: UUID? {
+        store.layouts.first(where: { $0.appBundleID == nil })?.id
+    }
+
+    private var canDeleteSelected: Bool {
+        guard let selectedLayout else { return false }
+        return selectedLayout.id != primaryGlobalLayoutID
+    }
+
     var body: some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
@@ -68,7 +77,7 @@ struct LayoutsSettingsView: View {
                 Button("Delete", role: .destructive) {
                     deleteSelected()
                 }
-                .disabled(selectedLayout?.appBundleID == nil)
+                .disabled(!canDeleteSelected)
             }
             .padding()
 
@@ -217,9 +226,9 @@ struct LayoutsSettingsView: View {
     }
 
     private func deleteSelected() {
-        guard let selectedLayout, selectedLayout.appBundleID != nil else { return }
+        guard let selectedLayout, canDeleteSelected else { return }
         store.layouts.removeAll { $0.id == selectedLayout.id }
-        store.selectedLayoutID = store.layouts.first(where: { $0.appBundleID == nil })?.id ?? store.layouts.first?.id
+        store.selectedLayoutID = primaryGlobalLayoutID ?? store.layouts.first?.id
         store.saveLayouts()
     }
 
