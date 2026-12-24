@@ -1,42 +1,55 @@
 import AppKit
 import SwiftUI
 
+enum SettingsTab: Hashable {
+    case general, pad, buttons, gestures, layouts, permissions
+}
+
 struct SettingsRootView: View {
     var store: Store
     var permissionManager: PermissionManager
     var coordinator: AppCoordinator
+    @State private var selectedTab: SettingsTab = .general
 
     var body: some View {
-        TabView {
+        TabView(selection: $selectedTab) {
             GeneralSettingsView(store: store)
                 .tabItem {
                     Label("General", systemImage: "gearshape")
                 }
+                .tag(SettingsTab.general)
 
             PadSettingsView(store: store)
                 .tabItem {
                     Label("Pad", systemImage: "rectangle.and.hand.point.up.left")
                 }
+                .tag(SettingsTab.pad)
 
             ButtonsSettingsView(store: store)
                 .tabItem {
                     Label("Buttons", systemImage: "rectangle.grid.3x1")
                 }
+                .tag(SettingsTab.buttons)
 
             GesturesSettingsView(store: store, coordinator: coordinator)
                 .tabItem {
                     Label("Gestures", systemImage: "scribble.variable")
                 }
+                .tag(SettingsTab.gestures)
 
-            LayoutsSettingsView(store: store)
+            LayoutsSettingsView(store: store, onEditLayout: {
+                selectedTab = .pad
+            })
                 .tabItem {
                     Label("Layouts", systemImage: "square.stack.3d.up")
                 }
+                .tag(SettingsTab.layouts)
 
             PermissionsView(permissionManager: permissionManager)
                 .tabItem {
                     Label("Permissions", systemImage: "hand.raised")
                 }
+                .tag(SettingsTab.permissions)
         }
         .frame(minWidth: 720, minHeight: 520)
     }

@@ -4,6 +4,7 @@ import UniformTypeIdentifiers
 
 struct LayoutsSettingsView: View {
     @Bindable var store: Store
+    var onEditLayout: () -> Void = {}
     @State private var errorMessage: String?
 
     private var selectedLayout: Layout? {
@@ -102,6 +103,13 @@ struct LayoutsSettingsView: View {
             Text("\(layout.buttons.count + layout.bottomButtons.count) btn • \(layout.gestures.count) gest")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            Button("Edit") {
+                store.selectedLayoutID = layout.id
+                onEditLayout()
+            }
+            .buttonStyle(.bordered)
+            .controlSize(.small)
         }
         .padding(.vertical, 4)
     }

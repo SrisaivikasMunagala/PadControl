@@ -30,18 +30,22 @@ struct PadSettingsView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 20) {
-                trackpadDiagram
+        VStack(spacing: 0) {
+            EditingLayoutHeader(store: store)
+            Divider()
+            ScrollView {
+                VStack(spacing: 20) {
+                    trackpadDiagram
 
-                Form {
-                    sliderSection(title: "Left Slider", keyPath: \.leftSlider, defaultAction: .brightness)
-                    sliderSection(title: "Right Slider", keyPath: \.rightSlider, defaultAction: .volume)
-                    sliderSection(title: "Bottom Slider", keyPath: \.bottomSlider, defaultAction: .mediaScrub)
+                    Form {
+                        sliderSection(title: "Left Slider", keyPath: \.leftSlider, defaultAction: .brightness)
+                        sliderSection(title: "Right Slider", keyPath: \.rightSlider, defaultAction: .volume)
+                        sliderSection(title: "Bottom Slider", keyPath: \.bottomSlider, defaultAction: .mediaScrub)
+                    }
+                    .formStyle(.grouped)
                 }
-                .formStyle(.grouped)
+                .padding()
             }
-            .padding()
         }
     }
 

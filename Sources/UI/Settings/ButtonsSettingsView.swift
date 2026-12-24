@@ -31,6 +31,8 @@ struct ButtonsSettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            EditingLayoutHeader(store: store)
+            Divider()
             HStack(spacing: 16) {
                 Picker("Row", selection: $selectedRow) {
                     ForEach(ButtonRow.allCases, id: \.self) { row in

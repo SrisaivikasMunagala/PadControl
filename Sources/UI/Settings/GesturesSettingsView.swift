@@ -16,6 +16,8 @@ struct GesturesSettingsView: View {
 
     var body: some View {
         VStack(spacing: 0) {
+            EditingLayoutHeader(store: store)
+            Divider()
             HStack {
                 Text("Draw shapes in the centre of the trackpad while holding the activation key.")
                     .font(.caption)
