@@ -27,6 +27,7 @@ targets:
     sources:
       - path: Sources/App
       - path: Sources/Core
+      - path: Sources/Input
       - path: Sources/UI
       - path: Sources/Services
       - path: Resources/Assets.xcassets
@@ -44,6 +45,7 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.example.padcontrol
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        SWIFT_OBJC_BRIDGING_HEADER: Sources/Input/MultitouchBridge.h
 
   PadControlTests:
     type: bundle.unit-test

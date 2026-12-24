@@ -1,9 +1,11 @@
 import AppKit
 
 @MainActor
-final class AppDelegate: NSObject, NSApplicationDelegate {
+final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
     private var coordinator: AppCoordinator?
     private var statusItem: NSStatusItem?
+    private var statusMenuItem: NSMenuItem?
+    private var layoutMenuItem: NSMenuItem?
     private var settingsWindowController: SettingsWindowController?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
@@ -12,6 +14,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         setupStatusItem(coordinator: coordinator)
         Log.app.info("PadControl launched as menu-bar agent.")
+    }
+
+    func applicationWillTerminate(_ notification: Notification) {
+        coordinator?.shutdown()
     }
 
     private func setupStatusItem(coordinator: AppCoordinator) {
@@ -24,12 +30,12 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         }
 
         let menu = NSMenu()
-        let statusTitle = coordinator.padState.hasAccessibilityPermission
-            ? "Pad: Off"
-            : "Pad: Off (waiting for permission)"
-        let statusMenuItem = NSMenuItem(title: statusTitle, action: nil, keyEquivalent: "")
+        menu.delegate = self
+
+        let statusMenuItem = NSMenuItem(title: "Pad: Off", action: nil, keyEquivalent: "")
         statusMenuItem.isEnabled = false
         menu.addItem(statusMenuItem)
+        self.statusMenuItem = statusMenuItem
 
         let layoutMenuItem = NSMenuItem(
             title: "Layout: \(coordinator.padState.currentLayoutName)",
@@ -38,6 +44,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
         )
         layoutMenuItem.isEnabled = false
         menu.addItem(layoutMenuItem)
+        self.layoutMenuItem = layoutMenuItem
 
         menu.addItem(.separator())
 
@@ -53,6 +60,16 @@ final class AppDelegate: NSObject, NSApplicationDelegate {
 
         item.menu = menu
         self.statusItem = item
+    }
+
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        guard let coordinator else { return }
+        if !coordinator.padState.hasAccessibilityPermission {
+            statusMenuItem?.title = "Pad: Off (waiting for permission)"
+        } else {
+            statusMenuItem?.title = coordinator.padState.mode == .active ? "Pad: On" : "Pad: Off"
+        }
+        layoutMenuItem?.title = "Layout: \(coordinator.padState.currentLayoutName)"
     }
 
     @objc private func openSettings() {
