@@ -28,6 +28,8 @@ targets:
       - path: Sources/App
       - path: Sources/Core
       - path: Sources/Input
+      - path: Sources/Engine
+      - path: Sources/Actions
       - path: Sources/UI
       - path: Sources/Services
       - path: Resources/Assets.xcassets

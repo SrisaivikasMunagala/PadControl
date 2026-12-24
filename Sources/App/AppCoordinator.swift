@@ -1,3 +1,4 @@
+import CoreGraphics
 import Foundation
 
 @MainActor
@@ -6,18 +7,28 @@ final class AppCoordinator {
     let padState: PadState
     let permissionManager: PermissionManager
 
+    private struct ActiveSliderSession {
+        let action: SliderAction
+        var engine: SliderEngine
+        var cumulativeSteps: Int = 0
+    }
+
     private let padQueue = DispatchQueue(label: "com.example.padcontrol.padQueue", qos: .userInteractive)
+    private let haptics = Haptics()
+    private var overlayPanel: OverlayPanel?
     private var multitouchService: MultitouchService?
     private var touchSessionTracker: TouchSessionTracker?
     private var activationMonitor: ActivationMonitor?
     private var eventSuppressor: EventSuppressor?
     private var permissionTimer: Timer?
     private var inputPipelineStarted = false
+    private var activeSliders: [Int: ActiveSliderSession] = [:]
 
     init() {
         self.store = Store()
         self.padState = PadState()
         self.permissionManager = PermissionManager()
+        self.overlayPanel = OverlayPanel(padState: padState)
 
         self.padState.hasAccessibilityPermission = permissionManager.isAccessibilityGranted
         self.padState.currentLayoutName = currentGlobalLayout().name
@@ -135,9 +146,16 @@ final class AppCoordinator {
         let layout = currentGlobalLayout()
         let zoneConfig = ZoneConfiguration(layout: layout, centreEnabled: true)
         padState.currentLayoutName = layout.name
+        padState.sliderOverlay = nil
         padState.mode = .active
 
         eventSuppressor?.activate()
+        overlayPanel?.show(
+            mode: store.settings.overlayMode,
+            position: store.settings.overlayPosition,
+            pointerLocation: eventSuppressor?.frozenPointerLocation ?? .zero
+        )
+
         let tracker = self.touchSessionTracker
         padQueue.async {
             tracker?.setPadActive(true, zoneConfig: zoneConfig)
@@ -148,25 +166,164 @@ final class AppCoordinator {
     private func exitPadMode() {
         guard padState.mode == .active else { return }
         padState.mode = .off
+        padState.sliderOverlay = nil
+        activeSliders.removeAll()
 
         let tracker = self.touchSessionTracker
         padQueue.async {
             tracker?.setPadActive(false, zoneConfig: ZoneConfiguration())
         }
         eventSuppressor?.deactivate()
+        overlayPanel?.hide()
         Log.app.info("Pad mode OFF")
     }
 
     private func handleSessionEvent(_ event: TouchSessionEvent) {
+        guard padState.mode == .active else { return }
+
         switch event {
         case .started(let session):
-            Log.input.debug("Session started id=\(session.id) zone=\(String(describing: session.zone), privacy: .public)")
-        case .moved:
+            if case .slider(let side) = session.zone {
+                startSliderSession(session, side: side)
+            }
+
+        case .moved(let session):
+            if activeSliders[session.id] != nil {
+                updateSliderSession(session)
+            }
+
+        case .ended(let session), .cancelled(let session):
+            if activeSliders.removeValue(forKey: session.id) != nil, activeSliders.isEmpty {
+                padState.sliderOverlay = nil
+            }
+        }
+    }
+
+    private func startSliderSession(_ session: TouchSession, side: SliderSide) {
+        let layout = currentGlobalLayout()
+        let config: SliderConfig?
+        switch side {
+        case .left: config = layout.leftSlider
+        case .right: config = layout.rightSlider
+        case .bottom: config = layout.bottomSlider
+        }
+        guard let config else { return }
+
+        let initialValue: Double
+        switch config.action {
+        case .volume:
+            initialValue = SystemAction.getVolume() ?? 0.5
+        case .brightness:
+            initialValue = SystemAction.getBrightness() ?? 0.5
+        default:
+            initialValue = 0.5
+        }
+
+        let engine = SliderEngine(
+            mode: config.action.mode,
+            startY: session.startPoint.y,
+            initialValue: initialValue
+        )
+        activeSliders[session.id] = ActiveSliderSession(action: config.action, engine: engine)
+
+        padState.sliderOverlay = SliderOverlayState(
+            symbolName: symbolName(for: config.action),
+            label: label(for: config.action),
+            progress: config.action.mode == .continuous ? initialValue : nil,
+            detentDelta: nil
+        )
+    }
+
+    private func updateSliderSession(_ session: TouchSession) {
+        guard var active = activeSliders[session.id] else { return }
+        let updates = active.engine.update(y: session.currentPoint.y)
+
+        for update in updates {
+            switch update {
+            case .continuousValue(let value):
+                applyContinuousSlider(action: active.action, value: value)
+                padState.sliderOverlay = SliderOverlayState(
+                    symbolName: symbolName(for: active.action),
+                    label: label(for: active.action),
+                    progress: value,
+                    detentDelta: nil
+                )
+            case .detentStep(let step):
+                active.cumulativeSteps += step
+                haptics.performDetent(enabled: store.settings.hapticsEnabled)
+                applyDiscreteSlider(action: active.action, step: step)
+                padState.sliderOverlay = SliderOverlayState(
+                    symbolName: symbolName(for: active.action),
+                    label: "\(label(for: active.action)) \(step > 0 ? "↑" : "↓")",
+                    progress: nil,
+                    detentDelta: active.cumulativeSteps
+                )
+            }
+        }
+
+        activeSliders[session.id] = active
+    }
+
+    private func applyContinuousSlider(action: SliderAction, value: Double) {
+        switch action {
+        case .volume:
+            SystemAction.setVolume(value)
+        case .brightness:
+            SystemAction.setBrightness(value)
+        default:
             break
-        case .ended(let session):
-            Log.input.debug("Session ended id=\(session.id) points=\(session.points.count)")
-        case .cancelled(let session):
-            Log.input.debug("Session cancelled id=\(session.id)")
+        }
+    }
+
+    private func applyDiscreteSlider(action: SliderAction, step: Int) {
+        switch action {
+        case .scroll:
+            let pixels = Int32(step * -120)
+            if let ev = CGEvent(
+                scrollWheelEvent2Source: nil,
+                units: .pixel,
+                wheelCount: 1,
+                wheel1: pixels,
+                wheel2: 0,
+                wheel3: 0
+            ) {
+                ev.setIntegerValueField(.eventSourceUserData, value: EventSuppressor.syntheticEventMarker)
+                ev.post(tap: .cghidEventTap)
+            }
+        default:
+            break
+        }
+    }
+
+    private func symbolName(for action: SliderAction) -> String {
+        switch action {
+        case .volume: return "speaker.wave.2.fill"
+        case .brightness: return "sun.max.fill"
+        case .keyboardBrightness: return "light.max"
+        case .scroll: return "arrow.up.arrow.down"
+        case .zoom: return "magnifyingglass"
+        case .switchApps: return "square.on.square"
+        case .switchTabs: return "rectangle.stack"
+        case .switchDesktops: return "macwindow.on.rectangle"
+        case .undoRedo: return "arrow.uturn.backward"
+        case .mediaScrub: return "timeline.selection"
+        case .customPair: return "keyboard"
+        }
+    }
+
+    private func label(for action: SliderAction) -> String {
+        switch action {
+        case .volume: return "Volume"
+        case .brightness: return "Brightness"
+        case .keyboardBrightness: return "Keyboard"
+        case .scroll: return "Scroll"
+        case .zoom: return "Zoom"
+        case .switchApps: return "Switch Apps"
+        case .switchTabs: return "Switch Tabs"
+        case .switchDesktops: return "Desktops"
+        case .undoRedo: return "Undo / Redo"
+        case .mediaScrub: return "Scrub"
+        case .customPair: return "Custom"
         }
     }
 
