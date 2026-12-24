@@ -13,6 +13,12 @@ final class AppCoordinator {
         var cumulativeSteps: Int = 0
     }
 
+    private struct ActiveButtonSession {
+        let engine: ButtonEngine
+        var currentSegmentIndex: Int?
+        var alreadyFiredByPress: Bool = false
+    }
+
     private let padQueue = DispatchQueue(label: "com.example.padcontrol.padQueue", qos: .userInteractive)
     private let haptics = Haptics()
     private var overlayPanel: OverlayPanel?
@@ -23,6 +29,7 @@ final class AppCoordinator {
     private var permissionTimer: Timer?
     private var inputPipelineStarted = false
     private var activeSliders: [Int: ActiveSliderSession] = [:]
+    private var activeButtonSessions: [Int: ActiveButtonSession] = [:]
 
     init() {
         self.store = Store()
@@ -77,6 +84,11 @@ final class AppCoordinator {
             onWatchdogForceExit: { [weak self] in
                 Task { @MainActor [weak self] in
                     self?.exitPadMode()
+                }
+            },
+            onSuppressedLeftMouseDown: { [weak self] in
+                Task { @MainActor [weak self] in
+                    self?.handleSuppressedMouseDown()
                 }
             }
         )
@@ -147,6 +159,7 @@ final class AppCoordinator {
         let zoneConfig = ZoneConfiguration(layout: layout, centreEnabled: true)
         padState.currentLayoutName = layout.name
         padState.sliderOverlay = nil
+        padState.buttonOverlay = nil
         padState.mode = .active
 
         eventSuppressor?.activate()
@@ -167,7 +180,9 @@ final class AppCoordinator {
         guard padState.mode == .active else { return }
         padState.mode = .off
         padState.sliderOverlay = nil
+        padState.buttonOverlay = nil
         activeSliders.removeAll()
+        activeButtonSessions.removeAll()
 
         let tracker = self.touchSessionTracker
         padQueue.async {
@@ -183,18 +198,37 @@ final class AppCoordinator {
 
         switch event {
         case .started(let session):
-            if case .slider(let side) = session.zone {
+            switch session.zone {
+            case .slider(let side):
+                padState.buttonOverlay = nil
                 startSliderSession(session, side: side)
+            case .buttons:
+                padState.sliderOverlay = nil
+                startButtonSession(session)
+            case .centre, .ignored:
+                break
             }
 
         case .moved(let session):
             if activeSliders[session.id] != nil {
                 updateSliderSession(session)
+            } else if activeButtonSessions[session.id] != nil {
+                updateButtonSession(session)
             }
 
-        case .ended(let session), .cancelled(let session):
+        case .ended(let session):
             if activeSliders.removeValue(forKey: session.id) != nil, activeSliders.isEmpty {
                 padState.sliderOverlay = nil
+            } else if let btnSession = activeButtonSessions.removeValue(forKey: session.id) {
+                endButtonSession(session, active: btnSession)
+            }
+
+        case .cancelled(let session):
+            if activeSliders.removeValue(forKey: session.id) != nil, activeSliders.isEmpty {
+                padState.sliderOverlay = nil
+            }
+            if activeButtonSessions.removeValue(forKey: session.id) != nil, activeButtonSessions.isEmpty {
+                padState.buttonOverlay = nil
             }
         }
     }
@@ -324,6 +358,85 @@ final class AppCoordinator {
         case .undoRedo: return "Undo / Redo"
         case .mediaScrub: return "Scrub"
         case .customPair: return "Custom"
+        }
+    }
+
+    private func startButtonSession(_ session: TouchSession) {
+        let layout = currentGlobalLayout()
+        guard !layout.buttons.isEmpty else { return }
+
+        let engine = ButtonEngine(buttons: layout.buttons)
+        let segIndex = engine.segmentIndex(atX: session.startPoint.x)
+        activeButtonSessions[session.id] = ActiveButtonSession(
+            engine: engine,
+            currentSegmentIndex: segIndex,
+            alreadyFiredByPress: false
+        )
+        padState.buttonOverlay = ButtonOverlayState(
+            buttons: layout.buttons,
+            highlightedIndex: segIndex,
+            activatedIndex: nil
+        )
+    }
+
+    private func updateButtonSession(_ session: TouchSession) {
+        guard var active = activeButtonSessions[session.id] else { return }
+        let segIndex = active.engine.segmentIndex(atX: session.currentPoint.x)
+        active.currentSegmentIndex = segIndex
+        activeButtonSessions[session.id] = active
+
+        if padState.buttonOverlay != nil {
+            padState.buttonOverlay?.highlightedIndex = segIndex
+        }
+    }
+
+    private func endButtonSession(_ session: TouchSession, active: ActiveButtonSession) {
+        if !active.alreadyFiredByPress,
+           let idx = active.engine.shouldTriggerTap(session: session),
+           idx < active.engine.segments.count {
+            let button = active.engine.segments[idx].config
+            triggerButton(button, segmentIndex: idx)
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.18) { [weak self] in
+                guard let self, self.activeButtonSessions.isEmpty else { return }
+                self.padState.buttonOverlay = nil
+            }
+        } else if activeButtonSessions.isEmpty {
+            padState.buttonOverlay = nil
+        }
+    }
+
+    private func handleSuppressedMouseDown() {
+        guard padState.mode == .active else { return }
+        for (id, var active) in activeButtonSessions {
+            guard !active.alreadyFiredByPress,
+                  let idx = active.currentSegmentIndex,
+                  idx < active.engine.segments.count else {
+                continue
+            }
+            active.alreadyFiredByPress = true
+            activeButtonSessions[id] = active
+            triggerButton(active.engine.segments[idx].config, segmentIndex: idx)
+        }
+    }
+
+    private func triggerButton(_ button: ButtonConfig, segmentIndex: Int) {
+        haptics.performAction(enabled: store.settings.hapticsEnabled)
+        padState.buttonOverlay?.activatedIndex = segmentIndex
+        executeMVPAction(button.action)
+    }
+
+    private func executeMVPAction(_ action: PadAction) {
+        switch action {
+        case .playPause:
+            MediaKeyAction.post(.playPause)
+        case .nextTrack:
+            MediaKeyAction.post(.next)
+        case .previousTrack:
+            MediaKeyAction.post(.previous)
+        case .muteToggle:
+            MediaKeyAction.post(.mute)
+        default:
+            Log.actions.info("Action \(String(describing: action), privacy: .public) deferred to Phase 6.")
         }
     }
 

@@ -7,6 +7,8 @@ struct OverlayView: View {
         Group {
             if let slider = padState.sliderOverlay {
                 sliderPill(slider)
+            } else if let buttonState = padState.buttonOverlay {
+                buttonPill(buttonState)
             } else {
                 idlePill
             }
@@ -61,5 +63,23 @@ struct OverlayView: View {
             }
         }
         .padding(.horizontal, 14)
+    }
+
+    private func buttonPill(_ state: ButtonOverlayState) -> some View {
+        HStack(spacing: 4) {
+            ForEach(Array(state.buttons.enumerated()), id: \.element.id) { index, button in
+                let isActivated = state.activatedIndex == index
+                let isHighlighted = state.highlightedIndex == index
+                ZStack {
+                    RoundedRectangle(cornerRadius: 14, style: .continuous)
+                        .fill(isActivated ? Color.accentColor.opacity(0.45) : (isHighlighted ? Color.primary.opacity(0.16) : Color.clear))
+                    Image(systemName: button.systemImage)
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(isHighlighted || isActivated ? .primary : .secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+            }
+        }
+        .padding(6)
     }
 }

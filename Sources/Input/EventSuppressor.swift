@@ -15,6 +15,7 @@ final class EventSuppressor: @unchecked Sendable {
 
     private let lastFrameTimestampProvider: @Sendable () -> TimeInterval
     private let onWatchdogForceExit: @Sendable () -> Void
+    private let onSuppressedLeftMouseDown: (@Sendable () -> Void)?
 
     var frozenPointerLocation: CGPoint {
         frozenLocationLock.withLock { $0 }
@@ -22,10 +23,12 @@ final class EventSuppressor: @unchecked Sendable {
 
     init(
         lastFrameTimestampProvider: @escaping @Sendable () -> TimeInterval,
-        onWatchdogForceExit: @escaping @Sendable () -> Void
+        onWatchdogForceExit: @escaping @Sendable () -> Void,
+        onSuppressedLeftMouseDown: (@Sendable () -> Void)? = nil
     ) {
         self.lastFrameTimestampProvider = lastFrameTimestampProvider
         self.onWatchdogForceExit = onWatchdogForceExit
+        self.onSuppressedLeftMouseDown = onSuppressedLeftMouseDown
     }
 
     @discardableResult
@@ -152,6 +155,10 @@ final class EventSuppressor: @unchecked Sendable {
         if shouldLog {
             let frontID = NSWorkspace.shared.frontmostApplication?.bundleIdentifier ?? "unknown"
             Log.input.info("EventSuppressor swallowing type=\(type.rawValue) frontApp=\(frontID, privacy: .public)")
+        }
+
+        if type == .leftMouseDown {
+            onSuppressedLeftMouseDown?()
         }
 
         if type == .mouseMoved || type == .leftMouseDragged || type == .rightMouseDragged || type == .otherMouseDragged {

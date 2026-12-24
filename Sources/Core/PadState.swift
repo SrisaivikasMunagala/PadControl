@@ -13,6 +13,12 @@ struct SliderOverlayState: Equatable, Sendable {
     var detentDelta: Int? // cumulative steps for discrete sliders
 }
 
+struct ButtonOverlayState: Equatable, Sendable {
+    var buttons: [ButtonConfig]
+    var highlightedIndex: Int?
+    var activatedIndex: Int?
+}
+
 @MainActor
 @Observable
 final class PadState {
@@ -20,4 +26,5 @@ final class PadState {
     var currentLayoutName: String = "Default"
     var hasAccessibilityPermission: Bool = false
     var sliderOverlay: SliderOverlayState? = nil
+    var buttonOverlay: ButtonOverlayState? = nil
 }
