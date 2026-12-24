@@ -10,7 +10,7 @@ final class OverlayPanel {
         self.padState = padState
 
         let panel = NSPanel(
-            contentRect: NSRect(x: 0, y: 0, width: 220, height: 48),
+            contentRect: NSRect(x: 0, y: 0, width: 220, height: 96),
             styleMask: [.borderless, .nonactivatingPanel],
             backing: .buffered,
             defer: false
@@ -25,7 +25,7 @@ final class OverlayPanel {
         panel.alphaValue = 0
 
         let hosting = NSHostingView(rootView: OverlayView(padState: padState))
-        hosting.frame = NSRect(x: 0, y: 0, width: 220, height: 48)
+        hosting.frame = NSRect(x: 0, y: 0, width: 220, height: 96)
         panel.contentView = hosting
 
         self.panel = panel
@@ -34,7 +34,7 @@ final class OverlayPanel {
     func show(mode: OverlayMode, position: OverlayPosition, pointerLocation: CGPoint) {
         guard mode != .off else { return }
 
-        let size = NSSize(width: 220, height: 48)
+        let size = NSSize(width: 220, height: 96)
         let origin = calculateOrigin(size: size, position: position, pointerLocation: pointerLocation)
         panel.setFrame(NSRect(origin: origin, size: size), display: true)
 

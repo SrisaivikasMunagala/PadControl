@@ -4,22 +4,29 @@ struct OverlayView: View {
     var padState: PadState
 
     var body: some View {
-        Group {
-            if let slider = padState.sliderOverlay {
-                sliderPill(slider)
+        ZStack(alignment: .bottom) {
+            if let stroke = padState.strokeOverlay {
+                strokePad(stroke)
+            } else if let slider = padState.sliderOverlay {
+                pillContainer { sliderPill(slider) }
             } else if let buttonState = padState.buttonOverlay {
-                buttonPill(buttonState)
+                pillContainer { buttonPill(buttonState) }
             } else {
-                idlePill
+                pillContainer { idlePill }
             }
         }
-        .frame(width: 220, height: 48)
-        .background(.ultraThinMaterial, in: Capsule())
-        .overlay(
-            Capsule()
-                .strokeBorder(.white.opacity(0.18), lineWidth: 1)
-        )
-        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
+        .frame(width: 220, height: 96, alignment: .bottom)
+    }
+
+    private func pillContainer<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        content()
+            .frame(width: 220, height: 48)
+            .background(.ultraThinMaterial, in: Capsule())
+            .overlay(
+                Capsule()
+                    .strokeBorder(.white.opacity(0.18), lineWidth: 1)
+            )
+            .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
     }
 
     private var idlePill: some View {
@@ -81,5 +88,47 @@ struct OverlayView: View {
             }
         }
         .padding(6)
+    }
+
+    private func strokePad(_ stroke: StrokeOverlayState) -> some View {
+        ZStack(alignment: .bottom) {
+            Canvas { context, size in
+                guard stroke.points.count >= 2 else { return }
+                var path = Path()
+                for (index, pt) in stroke.points.enumerated() {
+                    let cgPt = CGPoint(
+                        x: pt.x * size.width,
+                        y: (1.0 - pt.y) * size.height
+                    )
+                    if index == 0 {
+                        path.move(to: cgPt)
+                    } else {
+                        path.addLine(to: cgPt)
+                    }
+                }
+                context.stroke(
+                    path,
+                    with: .color(.primary),
+                    style: StrokeStyle(lineWidth: 2.5, lineCap: .round, lineJoin: .round)
+                )
+            }
+            .padding(8)
+
+            if let label = stroke.recognizedLabel {
+                Text(label)
+                    .font(.system(size: 11, weight: .semibold))
+                    .padding(.horizontal, 8)
+                    .padding(.vertical, 3)
+                    .background(.thinMaterial, in: Capsule())
+                    .padding(.bottom, 6)
+            }
+        }
+        .frame(width: 120, height: 90)
+        .background(.ultraThinMaterial, in: RoundedRectangle(cornerRadius: 16, style: .continuous))
+        .overlay(
+            RoundedRectangle(cornerRadius: 16, style: .continuous)
+                .strokeBorder(.white.opacity(0.18), lineWidth: 1)
+        )
+        .shadow(color: .black.opacity(0.25), radius: 10, y: 4)
     }
 }

@@ -19,6 +19,11 @@ struct ButtonOverlayState: Equatable, Sendable {
     var activatedIndex: Int?
 }
 
+struct StrokeOverlayState: Equatable, Sendable {
+    var points: [TouchPoint]
+    var recognizedLabel: String? = nil
+}
+
 @MainActor
 @Observable
 final class PadState {
@@ -27,4 +32,5 @@ final class PadState {
     var hasAccessibilityPermission: Bool = false
     var sliderOverlay: SliderOverlayState? = nil
     var buttonOverlay: ButtonOverlayState? = nil
+    var strokeOverlay: StrokeOverlayState? = nil
 }

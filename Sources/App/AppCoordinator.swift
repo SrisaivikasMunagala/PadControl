@@ -30,6 +30,8 @@ final class AppCoordinator {
     private var inputPipelineStarted = false
     private var activeSliders: [Int: ActiveSliderSession] = [:]
     private var activeButtonSessions: [Int: ActiveButtonSession] = [:]
+    private var activeCentreSessions: Set<Int> = []
+    private var pendingClickPassThrough = false
 
     init() {
         self.store = Store()
@@ -160,6 +162,8 @@ final class AppCoordinator {
         padState.currentLayoutName = layout.name
         padState.sliderOverlay = nil
         padState.buttonOverlay = nil
+        padState.strokeOverlay = nil
+        pendingClickPassThrough = false
         padState.mode = .active
 
         eventSuppressor?.activate()
@@ -178,11 +182,17 @@ final class AppCoordinator {
 
     private func exitPadMode() {
         guard padState.mode == .active else { return }
+        let shouldEmitClick = pendingClickPassThrough
+        let clickLocation = eventSuppressor?.frozenPointerLocation ?? .zero
+
         padState.mode = .off
         padState.sliderOverlay = nil
         padState.buttonOverlay = nil
+        padState.strokeOverlay = nil
+        pendingClickPassThrough = false
         activeSliders.removeAll()
         activeButtonSessions.removeAll()
+        activeCentreSessions.removeAll()
 
         let tracker = self.touchSessionTracker
         padQueue.async {
@@ -190,6 +200,10 @@ final class AppCoordinator {
         }
         eventSuppressor?.deactivate()
         overlayPanel?.hide()
+
+        if shouldEmitClick {
+            postSyntheticClick(at: clickLocation)
+        }
         Log.app.info("Pad mode OFF")
     }
 
@@ -201,11 +215,15 @@ final class AppCoordinator {
             switch session.zone {
             case .slider(let side):
                 padState.buttonOverlay = nil
+                padState.strokeOverlay = nil
                 startSliderSession(session, side: side)
             case .buttons:
                 padState.sliderOverlay = nil
+                padState.strokeOverlay = nil
                 startButtonSession(session)
-            case .centre, .ignored:
+            case .centre:
+                activeCentreSessions.insert(session.id)
+            case .ignored:
                 break
             }
 
@@ -214,6 +232,8 @@ final class AppCoordinator {
                 updateSliderSession(session)
             } else if activeButtonSessions[session.id] != nil {
                 updateButtonSession(session)
+            } else if activeCentreSessions.contains(session.id) {
+                updateCentreSession(session)
             }
 
         case .ended(let session):
@@ -221,6 +241,8 @@ final class AppCoordinator {
                 padState.sliderOverlay = nil
             } else if let btnSession = activeButtonSessions.removeValue(forKey: session.id) {
                 endButtonSession(session, active: btnSession)
+            } else if activeCentreSessions.remove(session.id) != nil {
+                endCentreSession(session)
             }
 
         case .cancelled(let session):
@@ -229,6 +251,9 @@ final class AppCoordinator {
             }
             if activeButtonSessions.removeValue(forKey: session.id) != nil, activeButtonSessions.isEmpty {
                 padState.buttonOverlay = nil
+            }
+            if activeCentreSessions.remove(session.id) != nil, activeCentreSessions.isEmpty {
+                padState.strokeOverlay = nil
             }
         }
     }
@@ -438,6 +463,50 @@ final class AppCoordinator {
         default:
             Log.actions.info("Action \(String(describing: action), privacy: .public) deferred to Phase 6.")
         }
+    }
+
+    private func updateCentreSession(_ session: TouchSession) {
+        let length = CentreClassifier.pathLength(of: session.points)
+        guard length >= CentreClassifier.maxTapPathLength else { return }
+
+        pendingClickPassThrough = false
+        padState.sliderOverlay = nil
+        padState.buttonOverlay = nil
+        padState.strokeOverlay = StrokeOverlayState(points: session.points)
+    }
+
+    private func endCentreSession(_ session: TouchSession) {
+        padState.strokeOverlay = nil
+        switch CentreClassifier.classify(points: session.points) {
+        case .tap:
+            pendingClickPassThrough = true
+        case .stroke:
+            pendingClickPassThrough = false
+        case .none:
+            break
+        }
+    }
+
+    private func postSyntheticClick(at location: CGPoint) {
+        let src = CGEventSource(stateID: .hidSystemState)
+        guard let down = CGEvent(
+            mouseEventSource: src,
+            mouseType: .leftMouseDown,
+            mouseCursorPosition: location,
+            mouseButton: .left
+        ),
+        let up = CGEvent(
+            mouseEventSource: src,
+            mouseType: .leftMouseUp,
+            mouseCursorPosition: location,
+            mouseButton: .left
+        ) else {
+            return
+        }
+        down.setIntegerValueField(.eventSourceUserData, value: EventSuppressor.syntheticEventMarker)
+        up.setIntegerValueField(.eventSourceUserData, value: EventSuppressor.syntheticEventMarker)
+        down.post(tap: .cghidEventTap)
+        up.post(tap: .cghidEventTap)
     }
 
     private func currentGlobalLayout() -> Layout {
