@@ -1,0 +1,58 @@
+import SwiftUI
+
+struct GeneralSettingsView: View {
+    @Bindable var store: Store
+
+    var body: some View {
+        Form {
+            Section("Activation") {
+                LabeledContent("Activation Key") {
+                    Text("Right ⌘ (default)")
+                        .foregroundStyle(.secondary)
+                }
+                Toggle("Launch at login", isOn: Binding(
+                    get: { store.settings.launchAtLogin },
+                    set: {
+                        store.settings.launchAtLogin = $0
+                        store.saveSettings()
+                    }
+                ))
+            }
+
+            Section("Feedback") {
+                Picker("Overlay Mode", selection: Binding(
+                    get: { store.settings.overlayMode },
+                    set: {
+                        store.settings.overlayMode = $0
+                        store.saveSettings()
+                    }
+                )) {
+                    Text("Minimal").tag(OverlayMode.minimal)
+                    Text("Full Pad").tag(OverlayMode.fullPad)
+                    Text("Off").tag(OverlayMode.off)
+                }
+
+                Picker("Overlay Position", selection: Binding(
+                    get: { store.settings.overlayPosition },
+                    set: {
+                        store.settings.overlayPosition = $0
+                        store.saveSettings()
+                    }
+                )) {
+                    Text("Bottom Centre").tag(OverlayPosition.bottomCentre)
+                    Text("Beside Pointer").tag(OverlayPosition.besidePointer)
+                }
+
+                Toggle("Haptic Feedback", isOn: Binding(
+                    get: { store.settings.hapticsEnabled },
+                    set: {
+                        store.settings.hapticsEnabled = $0
+                        store.saveSettings()
+                    }
+                ))
+            }
+        }
+        .formStyle(.grouped)
+        .padding()
+    }
+}
