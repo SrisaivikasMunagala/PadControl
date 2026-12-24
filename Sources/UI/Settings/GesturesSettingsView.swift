@@ -150,9 +150,14 @@ private struct GestureTrainerSheet: View {
             .frame(height: 170)
 
             HStack {
-                Text("Samples: \(trainer.samples.count) / \(GestureTrainer.requiredSamples)")
+                Text("Samples: \(trainer.samples.count) / \(trainer.targetSampleCount)")
                     .font(.caption.monospacedDigit())
-                    .foregroundStyle(trainer.samples.count >= GestureTrainer.requiredSamples ? .green : .secondary)
+                    .foregroundStyle(!trainer.isCollecting ? .green : .secondary)
+                if !trainer.isCollecting {
+                    Text("• Done")
+                        .font(.caption)
+                        .foregroundStyle(.green)
+                }
                 Spacer()
                 Button("Clear Samples") {
                     trainer.clearSamples()
@@ -199,16 +204,29 @@ private struct GestureTrainerSheet: View {
         .padding(20)
         .frame(width: 380)
         .onAppear {
+            updateTrainingCaptureState()
+        }
+        .onChange(of: trainer.isCollecting) { _, _ in
+            updateTrainingCaptureState()
+        }
+        .onDisappear {
+            coordinator.endGestureTraining()
+        }
+    }
+
+    private func updateTrainingCaptureState() {
+        if trainer.isCollecting {
             coordinator.beginGestureTraining(
                 onLivePoints: { points in
+                    guard trainer.isCollecting else { return }
                     trainer.livePoints = points
                 },
                 onStrokeCompleted: { stroke in
                     trainer.addSample(stroke)
                 }
             )
-        }
-        .onDisappear {
+        } else {
+            trainer.livePoints = []
             coordinator.endGestureTraining()
         }
     }

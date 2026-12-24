@@ -13,6 +13,7 @@ final class GestureTrainer {
     var livePoints: [TouchPoint] = []
     var conflictingGestureName: String? = nil
     var overrideConflict: Bool = false
+    var targetSampleCount: Int
 
     private let existingBindings: [GestureBinding]
     private let excludedBindingID: UUID?
@@ -24,7 +25,14 @@ final class GestureTrainer {
             self.name = binding.name
             self.action = binding.action
             self.samples = binding.samples
+            self.targetSampleCount = binding.samples.count + 1
+        } else {
+            self.targetSampleCount = Self.requiredSamples
         }
+    }
+
+    var isCollecting: Bool {
+        samples.count < targetSampleCount
     }
 
     var isReadyToSave: Bool {
@@ -39,6 +47,7 @@ final class GestureTrainer {
     }
 
     func addSample(_ stroke: [StrokePoint]) {
+        guard isCollecting else { return }
         guard stroke.count >= CentreClassifier.minStrokePointCount else { return }
         samples.append(stroke)
         livePoints = []
@@ -50,6 +59,7 @@ final class GestureTrainer {
         livePoints = []
         conflictingGestureName = nil
         overrideConflict = false
+        targetSampleCount = Self.requiredSamples
     }
 
     func checkConflicts() {
