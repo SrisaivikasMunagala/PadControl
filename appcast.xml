@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" xmlns:dc="http://purl.org/dc/elements/1.1/">
+  <channel>
+    <title>PadControl Changelog</title>
+    <link>https://github.com/SrisaivikasMunagala/PadControl</link>
+    <description>Updates for PadControl</description>
+    <language>en</language>
+    <item>
+      <title>PadControl 0.1.2</title>
+      <pubDate>Thu, 25 Dec 2026 19:43:00 -0600</pubDate>
+      <sparkle:version>2</sparkle:version>
+      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
+      <enclosure
+        url="https://github.com/SrisaivikasMunagala/PadControl/releases/download/v0.1.2/PadControl.dmg"
+        sparkle:edSignature="nVHwGNRJow188N2PWcn3v8VKybm/G/HEGTzTlx2+kaUE19dSQQ0CUtSSG6NaS4ZMTa/4a+GRYMZ0LzTrwCEnAA=="
+        length="3113425"
+        type="application/octet-stream" />
+    </item>
+  </channel>
+</rss>

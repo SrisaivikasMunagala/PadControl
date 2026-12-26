@@ -17,14 +17,14 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.1.2</string>
 	<key>CFBundleVersion</key>
-	<string>1</string>
+	<string>2</string>
 	<key>LSUIElement</key>
 	<true/>
 	<key>SUFeedURL</key>
-	<string>https://example.com/padcontrol/appcast.xml</string>
+	<string>https://raw.githubusercontent.com/SrisaivikasMunagala/PadControl/main/appcast.xml</string>
 	<key>SUPublicEDKey</key>
-	<string>PLACEHOLDER_EDDSA_PUBLIC_KEY</string>
+	<string>0R2vdRV29mNQ9MhJ7P9lTaBLr6m3cn60V2kB4yc98tI=</string>
 </dict>
 </plist>

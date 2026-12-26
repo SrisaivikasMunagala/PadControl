@@ -50,10 +50,10 @@ targets:
         LSUIElement: true
         CFBundleName: PadControl
         CFBundleDisplayName: PadControl
-        CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "1"
-        SUFeedURL: "https://example.com/padcontrol/appcast.xml"
-        SUPublicEDKey: "PLACEHOLDER_EDDSA_PUBLIC_KEY"
+        CFBundleShortVersionString: "0.1.2"
+        CFBundleVersion: "2"
+        SUFeedURL: "https://raw.githubusercontent.com/SrisaivikasMunagala/PadControl/main/appcast.xml"
+        SUPublicEDKey: "0R2vdRV29mNQ9MhJ7P9lTaBLr6m3cn60V2kB4yc98tI="
     dependencies:
       - package: Sparkle
     settings:

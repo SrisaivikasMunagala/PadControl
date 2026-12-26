@@ -7,7 +7,7 @@ final class Updater {
 
     init() {
         self.controller = SPUStandardUpdaterController(
-            startingUpdater: false,
+            startingUpdater: true,
             updaterDelegate: nil,
             userDriverDelegate: nil
         )
