@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 enum SettingsTab: Hashable {
-    case general, pad, buttons, gestures, layouts, permissions
+    case general, pad, buttons, gestures, layouts, permissions, guide
 }
 
 struct SettingsRootView: View {
@@ -52,6 +52,12 @@ struct SettingsRootView: View {
                     Label("Permissions", systemImage: "hand.raised")
                 }
                 .tag(SettingsTab.permissions)
+
+            GuideView()
+                .tabItem {
+                    Label("Guide", systemImage: "book")
+                }
+                .tag(SettingsTab.guide)
         }
         .frame(minWidth: 720, minHeight: 520)
     }

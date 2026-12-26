@@ -58,6 +58,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settingsItem.target = self
         menu.addItem(settingsItem)
 
+        let guideItem = NSMenuItem(title: "How to Use…", action: #selector(openGuideAction), keyEquivalent: "")
+        guideItem.target = self
+        menu.addItem(guideItem)
+
         let launchItem = NSMenuItem(title: "Launch at Login", action: #selector(toggleLaunchAtLogin), keyEquivalent: "")
         launchItem.target = self
         menu.addItem(launchItem)
@@ -99,6 +103,10 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
 
     @objc private func openSettingsAction() {
         openSettings(tab: nil)
+    }
+
+    @objc private func openGuideAction() {
+        openSettings(tab: .guide)
     }
 
     private func openSettings(tab: SettingsTab?) {
