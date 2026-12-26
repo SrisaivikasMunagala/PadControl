@@ -53,7 +53,14 @@ struct SettingsRootView: View {
                 }
                 .tag(SettingsTab.permissions)
 
-            GuideView()
+            GuideView(
+                store: store,
+                padState: coordinator.padState,
+                permissionManager: permissionManager,
+                onNavigate: { target in
+                    selectedTab = target
+                }
+            )
                 .tabItem {
                     Label("Guide", systemImage: "book")
                 }

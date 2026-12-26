@@ -23,7 +23,8 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         updateStatusIcon(hasPermission: coordinator.padState.hasAccessibilityPermission)
 
         if !isRunningTests && (!coordinator.store.settings.hasCompletedOnboarding || !coordinator.padState.hasAccessibilityPermission) {
-            openSettings(tab: .permissions)
+            let tab: SettingsTab = !coordinator.store.settings.hasCompletedOnboarding ? .guide : .permissions
+            openSettings(tab: tab)
         }
 
         Log.app.info("PadControl launched as menu-bar agent.")
