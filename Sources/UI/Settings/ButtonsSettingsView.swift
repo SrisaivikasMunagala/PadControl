@@ -162,6 +162,9 @@ struct ButtonsSettingsView: View {
             store.layouts[globalIndex].buttons = current
         case .bottom:
             store.layouts[globalIndex].bottomButtons = current
+            if !current.isEmpty {
+                store.layouts[globalIndex].bottomSlider = nil
+            }
         }
         store.saveLayouts()
     }

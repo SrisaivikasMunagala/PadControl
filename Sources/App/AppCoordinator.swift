@@ -8,6 +8,7 @@ final class AppCoordinator {
     let permissionManager: PermissionManager
 
     private struct ActiveSliderSession {
+        let side: SliderSide
         let config: SliderConfig
         var engine: SliderEngine
         var cumulativeSteps: Int = 0
@@ -345,12 +346,13 @@ final class AppCoordinator {
             initialValue = 0.5
         }
 
+        let startCoord = (side.axis == .horizontal) ? session.startPoint.x : session.startPoint.y
         let engine = SliderEngine(
             mode: config.action.mode,
-            startY: session.startPoint.y,
+            startY: startCoord,
             initialValue: initialValue
         )
-        activeSliders[session.id] = ActiveSliderSession(config: config, engine: engine)
+        activeSliders[session.id] = ActiveSliderSession(side: side, config: config, engine: engine)
 
         padState.sliderOverlay = SliderOverlayState(
             symbolName: symbolName(for: config.action),
@@ -362,7 +364,8 @@ final class AppCoordinator {
 
     private func updateSliderSession(_ session: TouchSession) {
         guard var active = activeSliders[session.id] else { return }
-        let updates = active.engine.update(y: session.currentPoint.y)
+        let coord = (active.side.axis == .horizontal) ? session.currentPoint.x : session.currentPoint.y
+        let updates = active.engine.update(y: coord)
 
         for update in updates {
             switch update {
@@ -378,9 +381,10 @@ final class AppCoordinator {
                 active.cumulativeSteps += step
                 haptics.performDetent(enabled: store.settings.hapticsEnabled)
                 applyDiscreteSlider(config: active.config, step: step)
+                let arrow = active.side.axis == .horizontal ? (step > 0 ? "→" : "←") : (step > 0 ? "↑" : "↓")
                 padState.sliderOverlay = SliderOverlayState(
                     symbolName: symbolName(for: active.config.action),
-                    label: "\(label(for: active.config.action)) \(step > 0 ? "↑" : "↓")",
+                    label: "\(label(for: active.config.action)) \(arrow)",
                     progress: nil,
                     detentDelta: active.cumulativeSteps
                 )

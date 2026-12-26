@@ -5,6 +5,20 @@ enum SliderMode: Equatable, Sendable {
     case discrete
 }
 
+enum SliderAxis: Equatable, Sendable {
+    case vertical
+    case horizontal
+}
+
+extension SliderSide {
+    var axis: SliderAxis {
+        switch self {
+        case .left, .right: return .vertical
+        case .bottom: return .horizontal
+        }
+    }
+}
+
 enum SliderUpdate: Equatable, Sendable {
     case continuousValue(Double)
     case detentStep(Int) // +1 = up, -1 = down

@@ -140,6 +140,9 @@ struct PadSettingsView: View {
                 set: { enabled in
                     updateLayout { l in
                         l[keyPath: keyPath] = enabled ? SliderConfig(action: defaultAction) : nil
+                        if enabled && keyPath == \.bottomSlider {
+                            l.bottomButtons = []
+                        }
                     }
                 }
             ))
