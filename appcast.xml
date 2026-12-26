@@ -6,15 +6,15 @@
     <description>Updates for PadControl</description>
     <language>en</language>
     <item>
-      <title>PadControl 0.1.2</title>
-      <pubDate>Thu, 25 Dec 2026 19:43:00 -0600</pubDate>
-      <sparkle:version>2</sparkle:version>
-      <sparkle:shortVersionString>0.1.2</sparkle:shortVersionString>
+      <title>PadControl 0.1.3</title>
+      <pubDate>Thu, 25 Dec 2026 22:18:50 -0600</pubDate>
+      <sparkle:version>3</sparkle:version>
+      <sparkle:shortVersionString>0.1.3</sparkle:shortVersionString>
       <sparkle:minimumSystemVersion>14.0</sparkle:minimumSystemVersion>
       <enclosure
-        url="https://github.com/SrisaivikasMunagala/PadControl/releases/download/v0.1.2/PadControl.dmg"
-        sparkle:edSignature="nVHwGNRJow188N2PWcn3v8VKybm/G/HEGTzTlx2+kaUE19dSQQ0CUtSSG6NaS4ZMTa/4a+GRYMZ0LzTrwCEnAA=="
-        length="3113425"
+        url="https://github.com/SrisaivikasMunagala/PadControl/releases/download/v0.1.3/PadControl.dmg"
+        sparkle:edSignature="e8NV1+hz9d5rPWu3/NFmoq7azVA/WwviSbc+0ZFCNy9H87gxrI+31pIQ3sphWQkzF5Kff5QCDa0BqOKHnI8NDg=="
+        length="3332992"
         type="application/octet-stream" />
     </item>
   </channel>

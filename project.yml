@@ -50,8 +50,8 @@ targets:
         LSUIElement: true
         CFBundleName: PadControl
         CFBundleDisplayName: PadControl
-        CFBundleShortVersionString: "0.1.2"
-        CFBundleVersion: "2"
+        CFBundleShortVersionString: "0.1.3"
+        CFBundleVersion: "3"
         SUFeedURL: "https://raw.githubusercontent.com/SrisaivikasMunagala/PadControl/main/appcast.xml"
         SUPublicEDKey: "0R2vdRV29mNQ9MhJ7P9lTaBLr6m3cn60V2kB4yc98tI="
     dependencies:
